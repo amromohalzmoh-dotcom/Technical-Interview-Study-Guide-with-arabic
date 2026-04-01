@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amro — Technical Interview Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f14;
+  --surface: #13161d;
+  --surface2: #1a1e28;
+  --border: rgba(255,255,255,0.07);
+  --border-strong: rgba(255,255,255,0.14);
+  --text: #e8eaf0;
+  --muted: #6b7280;
+  --accent-ac: #22d3ee;
+  --accent-cctv: #f59e0b;
+  --accent-att: #a78bfa;
+  --accent-net: #34d399;
+  --accent-ac-dim: rgba(34,211,238,0.12);
+  --accent-cctv-dim: rgba(245,158,11,0.12);
+  --accent-att-dim: rgba(167,139,250,0.12);
+  --accent-net-dim: rgba(52,211,153,0.12);
+  --good: #34d399;
+  --warn: #f59e0b;
+  --danger: #f87171;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  min-height: 100vh;
+  transition: font-family 0.2s;
+}
+
+html[lang="ar"] body {
+  font-family: 'Cairo', sans-serif;
+}
+
+html[lang="ar"] .logo-title,
+html[lang="ar"] .header-h1,
+html[lang="ar"] .domain-title,
+html[lang="ar"] .q-text,
+html[lang="ar"] .fc-question {
+  font-family: 'Cairo', sans-serif !important;
+  font-weight: 700;
+}
+
+html[lang="ar"] .logo-tag,
+html[lang="ar"] .nav-section-label,
+html[lang="ar"] .q-num,
+html[lang="ar"] .ans-heading,
+html[lang="ar"] .fc-domain-tag {
+  font-family: 'Cairo', sans-serif;
+  letter-spacing: 0;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 3px; }
+
+.layout { display: flex; min-height: 100vh; }
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  overflow-y: auto;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  transition: left 0.3s, right 0.3s;
+}
+
+html[lang="ar"] .sidebar {
+  left: auto;
+  right: 0;
+  border-right: none;
+  border-left: 1px solid var(--border);
+}
+
+.sidebar-logo {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.logo-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.logo-title span { color: var(--accent-net); }
+
+.sidebar-progress { padding: 16px 24px; border-bottom: 1px solid var(--border); }
+
+.prog-label {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.prog-track { height: 3px; background: var(--surface2); border-radius: 2px; overflow: hidden; }
+
+.prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-ac), var(--accent-net));
+  border-radius: 2px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+
+.sidebar-nav { padding: 16px 0; flex: 1; }
+
+.nav-section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  text-transform: uppercase;
+  padding: 8px 24px 4px;
+}
+
+.nav-domain {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-left: 2px solid transparent;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+html[lang="ar"] .nav-domain {
+  border-left: none;
+  border-right: 2px solid transparent;
+  flex-direction: row-reverse;
+}
+
+html[lang="ar"] .nav-domain.active { border-right-color: var(--domain-color); border-left: none; }
+
+.nav-domain:hover { color: var(--text); background: var(--surface2); }
+.nav-domain.active { color: var(--text); border-left-color: var(--domain-color); background: var(--surface2); }
+
+.nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--domain-color); flex-shrink: 0; }
+
+.nav-count {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  margin-left: auto;
+}
+
+html[lang="ar"] .nav-count { margin-left: 0; margin-right: auto; }
+
+.sidebar-stats { padding: 16px 24px; border-top: 1px solid var(--border); }
+
+.stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.stat-box {
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.stat-num { font-family: 'DM Mono', monospace; font-size: 18px; font-weight: 500; color: var(--text); }
+.stat-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+/* ─── MAIN ─── */
+.main {
+  margin-left: 280px;
+  flex: 1;
+  min-width: 0;
+}
+
+html[lang="ar"] .main {
+  margin-left: 0;
+  margin-right: 280px;
+}
+
+/* ─── TOP BAR ─── */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(13,15,20,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.top-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 8px 14px;
+  flex: 1;
+  max-width: 380px;
+}
+
+.top-search input {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  width: 100%;
+  direction: inherit;
+}
+
+.top-search input::placeholder { color: var(--muted); }
+
+.top-actions { display: flex; gap: 10px; align-items: center; }
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.action-btn:hover { color: var(--text); background: var(--surface2); }
+
+.action-btn.primary { border-color: var(--accent-net); color: var(--accent-net); }
+.action-btn.primary:hover { background: rgba(52,211,153,0.1); }
+
+/* LANG TOGGLE */
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid rgba(167,139,250,0.5);
+  background: rgba(167,139,250,0.08);
+  color: #a78bfa;
+  cursor: pointer;
+  transition: all 0.25s;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+
+.lang-btn:hover { background: rgba(167,139,250,0.18); border-color: #a78bfa; }
+
+.lang-flag { font-size: 14px; }
+
+/* ─── PAGE HEADER ─── */
+.page-header {
+  padding: 48px 60px 32px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+html[lang="ar"] .page-header { text-align: right; }
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34,211,238,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.header-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+html[lang="ar"] .header-eyebrow { font-family: 'Cairo', sans-serif; letter-spacing: 0; }
+
+.header-h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+.header-h1 em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--accent-ac), var(--accent-net));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header-sub { color: var(--muted); font-size: 14px; max-width: 560px; line-height: 1.7; }
+
+html[lang="ar"] .header-sub { max-width: 100%; }
+
+.header-badges { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+
+html[lang="ar"] .header-badges { justify-content: flex-end; }
+
+.badge {
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--domain-color);
+  color: var(--domain-color);
+}
+
+/* ─── DOMAIN SECTION ─── */
+.domain-section {
+  padding: 48px 60px;
+  border-bottom: 1px solid var(--border);
+}
+
+.domain-section:last-child { border-bottom: none; }
+
+html[lang="ar"] .domain-section { direction: rtl; text-align: right; }
+
+.domain-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+html[lang="ar"] .domain-header { flex-direction: row-reverse; }
+
+.domain-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  background: var(--domain-dim);
+  border: 1px solid var(--domain-border);
+  flex-shrink: 0;
+}
+
+.domain-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; color: var(--text); }
+.domain-subtitle { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.domain-line { flex: 1; height: 1px; background: var(--domain-color); opacity: 0.2; }
+
+/* ─── QUESTION CARD ─── */
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.q-card:hover { border-color: var(--border-strong); }
+.q-card.open { border-color: var(--domain-color); box-shadow: 0 0 0 1px var(--domain-color), 0 8px 32px rgba(0,0,0,0.3); }
+
+.q-header {
+  padding: 20px 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  user-select: none;
+}
+
+.q-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--domain-color);
+  background: var(--domain-dim);
+  padding: 4px 10px;
+  border-radius: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.q-text { font-size: 15px; font-weight: 500; color: var(--text); line-height: 1.55; flex: 1; }
+
+.q-arrow {
+  width: 24px; height: 24px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: all 0.25s;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.q-card.open .q-arrow {
+  background: var(--domain-dim);
+  border-color: var(--domain-color);
+  color: var(--domain-color);
+  transform: rotate(90deg);
+}
+
+html[lang="ar"] .q-card.open .q-arrow { transform: rotate(-90deg); }
+
+.q-answer { display: none; border-top: 1px solid var(--border); }
+.q-card.open .q-answer { display: block; }
+
+.answer-body { padding: 28px 24px; }
+
+.ans-block { margin-bottom: 24px; }
+.ans-block:last-child { margin-bottom: 0; }
+
+.ans-heading {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--domain-color);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--domain-dim);
+}
+
+html[lang="ar"] .ans-heading { font-family: 'Cairo', sans-serif; letter-spacing: 0; font-size: 12px; font-weight: 700; }
+
+.ans-text { font-size: 14px; color: rgba(232,234,240,0.85); line-height: 1.8; }
+
+.devices-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+html[lang="ar"] .devices-grid { justify-content: flex-end; }
+
+.device-pill {
+  font-size: 12px;
+  padding: 5px 12px;
+  background: var(--surface2);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+}
+
+html[lang="ar"] .device-pill { font-family: 'Cairo', sans-serif; }
+
+.pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 600px) { .pros-cons { grid-template-columns: 1fr; } }
+
+.pc-box {
+  background: var(--surface2);
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid var(--border);
+}
+
+.pc-title { font-size: 11px; font-weight: 600; letter-spacing: 1px; margin-bottom: 10px; }
+html[lang="ar"] .pc-title { letter-spacing: 0; font-size: 13px; }
+.pc-title.pros { color: var(--good); }
+.pc-title.cons { color: var(--danger); }
+
+.pc-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+
+.pc-list li {
+  font-size: 13px;
+  color: rgba(232,234,240,0.8);
+  line-height: 1.5;
+  padding-left: 18px;
+  position: relative;
+}
+
+html[lang="ar"] .pc-list li { padding-left: 0; padding-right: 18px; }
+
+.pc-list.pros li::before { content: '+'; position: absolute; left: 0; color: var(--good); font-weight: 600; }
+.pc-list.cons li::before { content: '−'; position: absolute; left: 0; color: var(--danger); font-weight: 600; }
+
+html[lang="ar"] .pc-list.pros li::before { left: auto; right: 0; }
+html[lang="ar"] .pc-list.cons li::before { left: auto; right: 0; }
+
+.problem-item {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 10px;
+}
+
+.problem-item:last-child { margin-bottom: 0; }
+
+.prob-label { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--warn); margin-bottom: 6px; }
+.prob-q { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 10px; line-height: 1.5; }
+.sol-label { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--good); margin-bottom: 6px; }
+.sol-text { font-size: 13px; color: rgba(232,234,240,0.75); line-height: 1.6; }
+
+html[lang="ar"] .prob-label, html[lang="ar"] .sol-label { letter-spacing: 0; font-size: 12px; }
+
+.expand-row { display: flex; gap: 10px; margin-bottom: 20px; }
+html[lang="ar"] .expand-row { justify-content: flex-end; }
+
+.expand-btn {
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+
+html[lang="ar"] .expand-btn { letter-spacing: 0; font-size: 12px; text-transform: none; }
+.expand-btn:hover { color: var(--text); border-color: var(--domain-color); }
+
+/* ─── FLASHCARD ─── */
+.fc-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(5,7,12,0.96);
+  backdrop-filter: blur(20px);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 40px;
+}
+
+.fc-overlay.active { display: flex; }
+
+html[lang="ar"] .fc-overlay { direction: rtl; }
+
+.fc-wrap { width: 100%; max-width: 680px; }
+
+.fc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+
+.fc-counter { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); }
+html[lang="ar"] .fc-counter { font-family: 'Cairo', sans-serif; }
+
+.fc-close {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--muted);
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.fc-close:hover { color: var(--text); border-color: var(--danger); }
+
+.fc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  min-height: 280px;
+  padding: 40px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.1s;
+  text-align: start;
+}
+
+.fc-card:active { transform: scale(0.99); }
+
+.fc-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--fc-color, #22d3ee), transparent);
+}
+
+.fc-domain-tag { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--fc-color, #22d3ee); margin-bottom: 20px; }
+html[lang="ar"] .fc-domain-tag { font-family: 'Cairo', sans-serif; letter-spacing: 0; font-size: 13px; }
+
+.fc-question { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.4; color: var(--text); }
+
+.fc-answer-reveal { display: none; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+.fc-card.revealed .fc-answer-reveal { display: block; }
+
+.fc-hint { text-align: center; font-size: 12px; color: var(--muted); margin-top: 16px; font-family: 'DM Mono', monospace; letter-spacing: 1px; }
+html[lang="ar"] .fc-hint { font-family: 'Cairo', sans-serif; letter-spacing: 0; }
+
+.fc-controls { display: flex; gap: 12px; margin-top: 24px; justify-content: center; }
+
+.fc-btn {
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--muted);
+  transition: all 0.2s;
+  flex: 1;
+  max-width: 220px;
+}
+
+.fc-btn:hover { color: var(--text); }
+.fc-btn.knew { border-color: var(--good); color: var(--good); }
+.fc-btn.knew:hover { background: rgba(52,211,153,0.1); }
+.fc-btn.unsure { border-color: var(--danger); color: var(--danger); }
+.fc-btn.unsure:hover { background: rgba(248,113,113,0.1); }
+.fc-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.fc-score { text-align: center; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); margin-top: 14px; }
+html[lang="ar"] .fc-score { font-family: 'Cairo', sans-serif; }
+
+.score-track { height: 4px; background: var(--surface2); border-radius: 2px; margin-top: 8px; overflow: hidden; }
+.score-fill { height: 100%; background: var(--good); border-radius: 2px; transition: width 0.4s; }
+
+/* MOBILE */
+.mobile-toggle {
+  display: none;
+  position: fixed;
+  bottom: 20px; left: 20px;
+  z-index: 100;
+  background: var(--accent-net);
+  color: #0d0f14;
+  border: none;
+  width: 50px; height: 50px;
+  border-radius: 14px;
+  font-size: 20px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(52,211,153,0.3);
+}
+
+html[lang="ar"] .mobile-toggle { left: auto; right: 20px; }
+
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+  html[lang="ar"] .sidebar { transform: translateX(100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0 !important; margin-right: 0 !important; }
+  .top-bar { padding: 12px 20px; }
+  .page-header, .domain-section { padding-left: 24px; padding-right: 24px; }
+  .mobile-toggle { display: flex; }
+  .fc-overlay { padding: 20px; }
+  .top-actions .action-btn:not(.primary):not(.lang-btn) { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<!-- ─── SIDEBAR ─── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-tag" data-en="// Study Guide" data-ar="// دليل الدراسة">// Study Guide</div>
+    <div class="logo-title" data-en="Technical<br><span>Interview</span> Prep" data-ar="التحضير<br>لـ<span>المقابلة</span> التقنية">Technical<br><span>Interview</span> Prep</div>
+  </div>
+
+  <div class="sidebar-progress">
+    <div class="prog-label">
+      <span data-en="Study Progress" data-ar="تقدم الدراسة">Study Progress</span>
+      <span id="prog-text">0 / 20</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label" data-en="Domains" data-ar="المجالات">Domains</div>
+    <a class="nav-domain" href="#access-control" style="--domain-color: var(--accent-ac)">
+      <div class="nav-dot" style="background:var(--accent-ac)"></div>
+      <span data-en="Access Control" data-ar="أنظمة التحكم بالدخول">Access Control</span>
+      <span class="nav-count">5Q</span>
+    </a>
+    <a class="nav-domain" href="#cctv" style="--domain-color: var(--accent-cctv)">
+      <div class="nav-dot" style="background:var(--accent-cctv)"></div>
+      <span data-en="CCTV Systems" data-ar="أنظمة كاميرات المراقبة">CCTV Systems</span>
+      <span class="nav-count">5Q</span>
+    </a>
+    <a class="nav-domain" href="#attendance" style="--domain-color: var(--accent-att)">
+      <div class="nav-dot" style="background:var(--accent-att)"></div>
+      <span data-en="Attendance & Fingerprint" data-ar="الحضور والبصمة">Attendance & Fingerprint</span>
+      <span class="nav-count">5Q</span>
+    </a>
+    <a class="nav-domain" href="#networking" style="--domain-color: var(--accent-net)">
+      <div class="nav-dot" style="background:var(--accent-net)"></div>
+      <span data-en="Networking" data-ar="الشبكات">Networking</span>
+      <span class="nav-count">5Q</span>
+    </a>
+    <div class="nav-section-label" style="margin-top:16px" data-en="Study Modes" data-ar="أوضاع الدراسة">Study Modes</div>
+    <a class="nav-domain" href="#" onclick="openFlashcards(); return false;" style="--domain-color: var(--accent-net)">
+      <div class="nav-dot" style="background:var(--accent-net)"></div>
+      <span data-en="Flashcard Mode" data-ar="وضع البطاقات التعليمية">Flashcard Mode</span>
+      <span class="nav-count">20</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-stats">
+    <div class="stat-row">
+      <div class="stat-box"><div class="stat-num" id="stat-opened">0</div><div class="stat-lbl" data-en="Opened" data-ar="مفتوحة">Opened</div></div>
+      <div class="stat-box"><div class="stat-num">4</div><div class="stat-lbl" data-en="Domains" data-ar="مجالات">Domains</div></div>
+      <div class="stat-box"><div class="stat-num" id="fc-stat-knew" style="color:var(--good)">0</div><div class="stat-lbl" data-en="Knew it" data-ar="عرفتها">Knew it</div></div>
+      <div class="stat-box"><div class="stat-num" id="fc-stat-unsure" style="color:var(--danger)">0</div><div class="stat-lbl" data-en="Review" data-ar="للمراجعة">Review</div></div>
+    </div>
+  </div>
+</aside>
+
+<!-- ─── MAIN ─── -->
+<main class="main">
+
+  <div class="top-bar">
+    <div class="top-search">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:var(--muted);flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="search-input" placeholder="Search questions..." oninput="filterQuestions(this.value)" data-en-placeholder="Search questions..." data-ar-placeholder="ابحث في الأسئلة...">
+    </div>
+    <div class="top-actions">
+      <button class="action-btn" onclick="expandAll()" data-en="Expand all" data-ar="توسيع الكل">Expand all</button>
+      <button class="action-btn" onclick="collapseAll()" data-en="Collapse all" data-ar="طي الكل">Collapse all</button>
+      <button class="action-btn primary" onclick="openFlashcards()" data-en="⚡ Flashcards" data-ar="⚡ البطاقات">⚡ Flashcards</button>
+      <button class="lang-btn" id="lang-toggle" onclick="toggleLang()">
+        <span class="lang-flag">🌐</span>
+        <span id="lang-label">العربية</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="header-eyebrow" data-en="// Amro Algzoli · IT & Security Systems" data-ar="// عمرو الجزولي · أنظمة تقنية المعلومات والأمن">// Amro Algzoli · IT & Security Systems</div>
+    <h1 class="header-h1">
+      <span data-en="Technical Interview<br><em>Study Guide</em>" data-ar="دليل الدراسة<br>للمقابلة <em>التقنية</em>">Technical Interview<br><em>Study Guide</em></span>
+    </h1>
+    <p class="header-sub" data-en="20 expert-level questions across 4 domains — Access Control, CCTV, Attendance Systems, and Networking. Study the answers, understand the devices, and learn how to troubleshoot in the field." data-ar="20 سؤالاً على مستوى الخبراء في 4 مجالات — التحكم بالدخول، كاميرات المراقبة، أنظمة الحضور، والشبكات. ادرس الإجابات، افهم الأجهزة، وتعلم كيفية استكشاف الأخطاء وإصلاحها في الميدان.">20 expert-level questions across 4 domains — Access Control, CCTV, Attendance Systems, and Networking. Study the answers, understand the devices, and learn how to troubleshoot in the field.</p>
+    <div class="header-badges">
+      <span class="badge" style="--domain-color: var(--accent-ac)" data-en="Access Control" data-ar="التحكم بالدخول">Access Control</span>
+      <span class="badge" style="--domain-color: var(--accent-cctv)" data-en="CCTV Systems" data-ar="كاميرات المراقبة">CCTV Systems</span>
+      <span class="badge" style="--domain-color: var(--accent-att)" data-en="Attendance & Fingerprint" data-ar="الحضور والبصمة">Attendance & Fingerprint</span>
+      <span class="badge" style="--domain-color: var(--accent-net)" data-en="Networking" data-ar="الشبكات">Networking</span>
+    </div>
+  </div>
+
+  <!-- ══════════ DOMAIN 1: ACCESS CONTROL ══════════ -->
+  <div class="domain-section" id="access-control" style="--domain-color: var(--accent-ac); --domain-dim: var(--accent-ac-dim); --domain-border: rgba(34,211,238,0.25)">
+    <div class="domain-header">
+      <div class="domain-icon">🔐</div>
+      <div>
+        <div class="domain-title" data-en="Access Control Systems" data-ar="أنظمة التحكم بالدخول">Access Control Systems</div>
+        <div class="domain-subtitle" data-en="5 questions — Controllers, Readers, Locks, Protocols, Integration" data-ar="5 أسئلة — وحدات التحكم، القارئات، الأقفال، البروتوكولات، التكامل">5 questions — Controllers, Readers, Locks, Protocols, Integration</div>
+      </div>
+      <div class="domain-line"></div>
+    </div>
+    <div class="expand-row">
+      <button class="expand-btn" onclick="expandSection('ac')" data-en="Expand all" data-ar="توسيع الكل">Expand all</button>
+      <button class="expand-btn" onclick="collapseSection('ac')" data-en="Collapse all" data-ar="طي الكل">Collapse all</button>
+    </div>
+    <div id="qs-ac">
+
+      <!-- Q1 -->
+      <div class="q-card" data-section="ac">
+        <div class="q-header" onclick="toggleCard(this)">
+          <span class="q-num">Q1</span>
+          <span class="q-text" data-en="Walk me through the main components of an access control system. What devices are involved?" data-ar="حدثني عن المكونات الرئيسية لنظام التحكم بالدخول. ما هي الأجهزة المستخدمة؟">Walk me through the main components of an access control system. What devices are involved?</span>
+          <span class="q-arrow">▶</span>
+        </div>
+        <div class="q-answer"><div class="answer-body">
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Complete Answer" data-ar="الإجابة الكاملة">Complete Answer</div>
+            <div class="ans-text" data-en="A complete access control system consists of: (1) <strong>Controllers</strong> — the brain, processes credentials and grants/denies access (HID VertX, ZKTeco InBio). (2) <strong>Readers</strong> — card/RFID/biometric readers at doors. (3) <strong>Credentials</strong> — 125kHz proximity cards, 13.56MHz MIFARE smart cards, or mobile credentials. (4) <strong>Electric locks</strong> — electromagnetic mag-locks, electric strikes, or electric bolts. (5) <strong>Door sensors</strong> — magnetic contacts detecting open/closed state. (6) <strong>Exit buttons (REX)</strong> — request-to-exit devices. (7) <strong>Management software</strong> — programs access levels and generates audit reports." data-ar="يتكون نظام التحكم بالدخول الكامل من: (1) <strong>وحدات التحكم (Controllers)</strong> — دماغ النظام، تعالج بيانات الاعتماد وتمنح/ترفض الدخول (HID VertX, ZKTeco InBio). (2) <strong>القارئات (Readers)</strong> — قارئات البطاقات/RFID/البيومترية عند الأبواب. (3) <strong>بيانات الاعتماد (Credentials)</strong> — بطاقات القرب 125kHz، البطاقات الذكية MIFARE 13.56MHz، أو الاعتمادات عبر الجوال. (4) <strong>الأقفال الكهربائية</strong> — الأقفال المغناطيسية (Mag-locks)، اللواقط الكهربائية (Electric Strikes). (5) <strong>حساسات الأبواب</strong> — الجهات المغناطيسية لاكتشاف حالة الباب. (6) <strong>أزرار الخروج (REX)</strong>. (7) <strong>برنامج الإدارة</strong> — يبرمج مستويات الوصول ويولد تقارير التدقيق.">A complete access control system consists of: (1) <strong>Controllers</strong> — the brain, processes credentials (HID VertX, ZKTeco InBio). (2) <strong>Readers</strong> — card/RFID/biometric at doors. (3) <strong>Credentials</strong> — 125kHz proximity or 13.56MHz MIFARE cards. (4) <strong>Electric locks</strong> — mag-locks, electric strikes. (5) <strong>Door sensors</strong> — magnetic contacts. (6) <strong>Exit buttons (REX)</strong>. (7) <strong>Management software</strong>.</div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Key Devices" data-ar="الأجهزة الرئيسية">Key Devices</div>
+            <div class="devices-grid">
+              <span class="device-pill">HID VertX / Edge Controller</span>
+              <span class="device-pill">ZKTeco InBio Series</span>
+              <span class="device-pill">Honeywell NetAXS</span>
+              <span class="device-pill">MIFARE 13.56MHz Smart Cards</span>
+              <span class="device-pill">EM Locks (600lb / 1200lb)</span>
+              <span class="device-pill">Electric Strikes</span>
+            </div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Advantages vs Disadvantages" data-ar="المزايا والعيوب">Advantages vs Disadvantages</div>
+            <div class="pros-cons">
+              <div class="pc-box">
+                <div class="pc-title pros" data-en="✓ Advantages" data-ar="✓ المزايا">✓ Advantages</div>
+                <ul class="pc-list pros">
+                  <li data-en="Centralized control of multiple doors" data-ar="تحكم مركزي في أبواب متعددة">Centralized control of multiple doors</li>
+                  <li data-en="Detailed audit trail and logging" data-ar="سجل تدقيق تفصيلي وسجل للأحداث">Detailed audit trail and logging</li>
+                  <li data-en="Remote management via software" data-ar="إدارة عن بعد عبر البرنامج">Remote management via software</li>
+                  <li data-en="Scalable from 1 to thousands of doors" data-ar="قابل للتوسع من 1 إلى آلاف الأبواب">Scalable from 1 to thousands of doors</li>
+                </ul>
+              </div>
+              <div class="pc-box">
+                <div class="pc-title cons" data-en="✗ Disadvantages" data-ar="✗ العيوب">✗ Disadvantages</div>
+                <ul class="pc-list cons">
+                  <li data-en="High cost for large deployments" data-ar="تكلفة عالية للمشاريع الكبيرة">High cost for large deployments</li>
+                  <li data-en="Requires UPS backup for mag-locks" data-ar="يتطلب بطارية احتياطية (UPS) للأقفال المغناطيسية">Requires UPS backup for mag-locks</li>
+                  <li data-en="Software dependency — server failure affects all doors" data-ar="الاعتماد على البرنامج — فشل السيرفر يؤثر على جميع الأبواب">Software dependency — server failure affects all doors</li>
+                  <li data-en="Cabling-intensive installation" data-ar="تركيب يتطلب كميات كبيرة من الكابلات">Cabling-intensive installation</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Problems & Solutions" data-ar="المشاكل والحلول">Problems & Solutions</div>
+            <div class="problem-item">
+              <div class="prob-label" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div>
+              <div class="prob-q" data-en="Card not reading at the door" data-ar="البطاقة لا تُقرأ عند الباب">Card not reading at the door</div>
+              <div class="sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div>
+              <div class="sol-text" data-en="Check reader wiring (D0/D1 Wiegand lines), verify card format matches controller settings, test with master card." data-ar="تحقق من توصيلات القارئ (خطوط D0/D1 Wiegand)، تأكد من تطابق تنسيق البطاقة مع إعدادات وحدة التحكم، اختبر باستخدام البطاقة الرئيسية.">Check reader wiring (D0/D1 Wiegand lines), verify card format matches controller settings, test with master card.</div>
+            </div>
+            <div class="problem-item">
+              <div class="prob-label" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div>
+              <div class="prob-q" data-en="Door held-open alarm keeps triggering" data-ar="إنذار فتح الباب يستمر في الظهور">Door held-open alarm keeps triggering</div>
+              <div class="sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div>
+              <div class="sol-text" data-en="Inspect door contact alignment, adjust sensor sensitivity in software, check for door warping." data-ar="افحص محاذاة جهة الباب، اضبط حساسية الحساس في البرنامج، تحقق من وجود انحراف في الباب.">Inspect door contact alignment, adjust sensor sensitivity in software, check for door warping.</div>
+            </div>
+            <div class="problem-item">
+              <div class="prob-label" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div>
+              <div class="prob-q" data-en="Mag-lock releases randomly without access event" data-ar="القفل المغناطيسي يُفتح عشوائياً دون حدث دخول">Mag-lock releases randomly without access event</div>
+              <div class="sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div>
+              <div class="sol-text" data-en="Check power supply voltage (must be stable 12V DC), inspect ground connection, test with UPS backup." data-ar="تحقق من جهد مزود الطاقة (يجب أن يكون مستقراً عند 12V DC)، افحص توصيلة الأرضي، اختبر مع بطارية UPS الاحتياطية.">Check power supply voltage (must be stable 12V DC), inspect ground connection, test with UPS backup.</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="q-card" data-section="ac">
+        <div class="q-header" onclick="toggleCard(this)">
+          <span class="q-num">Q2</span>
+          <span class="q-text" data-en="What is the difference between Wiegand and OSDP protocols? Which would you recommend?" data-ar="ما الفرق بين بروتوكول Wiegand وبروتوكول OSDP؟ أيهما توصي باستخدامه؟">What is the difference between Wiegand and OSDP protocols? Which would you recommend?</span>
+          <span class="q-arrow">▶</span>
+        </div>
+        <div class="q-answer"><div class="answer-body">
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Complete Answer" data-ar="الإجابة الكاملة">Complete Answer</div>
+            <div class="ans-text" data-en="<strong>Wiegand</strong> is a legacy unencrypted one-way protocol — vulnerable to replay attacks. A hacker can capture the signal and replay it to gain access. <strong>OSDP</strong> (Open Supervised Device Protocol) is modern, AES-128 encrypted, bidirectional over RS-485 — with tamper detection and real-time reader health monitoring. Always recommend OSDP for new installations, especially for high-security sites. Use OSDP-to-Wiegand converters to upgrade existing infrastructure." data-ar="<strong>Wiegand</strong> هو بروتوكول قديم، أحادي الاتجاه، غير مشفر — عرضة لهجمات إعادة التشغيل. يمكن للمخترق التقاط الإشارة وإعادة إرسالها للحصول على الدخول. <strong>OSDP</strong> (Open Supervised Device Protocol) هو بروتوكول حديث، مشفر بـ AES-128، ثنائي الاتجاه عبر RS-485 — مع كشف التلاعب ومراقبة صحة القارئ في الوقت الفعلي. يُوصى دائماً بـ OSDP للتركيبات الجديدة، خاصة المواقع عالية الأمان. استخدم محولات OSDP-to-Wiegand لترقية البنية التحتية الحالية."><strong>Wiegand</strong> is legacy, unencrypted, one-way — vulnerable to replay attacks. <strong>OSDP</strong> is modern, AES-128 encrypted, bidirectional — with tamper detection. Always recommend OSDP for new installations.</div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Key Devices" data-ar="الأجهزة الرئيسية">Key Devices</div>
+            <div class="devices-grid">
+              <span class="device-pill">Wiegand 26-bit / 34-bit readers</span>
+              <span class="device-pill">OSDP v2 readers (HID, Mercury)</span>
+              <span class="device-pill">RS-485 cable (for OSDP)</span>
+            </div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Advantages vs Disadvantages" data-ar="المزايا والعيوب">Advantages vs Disadvantages</div>
+            <div class="pros-cons">
+              <div class="pc-box">
+                <div class="pc-title pros" data-en="✓ OSDP Advantages" data-ar="✓ مزايا OSDP">✓ OSDP Advantages</div>
+                <ul class="pc-list pros">
+                  <li data-en="AES-128 encrypted — tamper-proof" data-ar="مشفر بـ AES-128 — محمي من التلاعب">AES-128 encrypted — tamper-proof</li>
+                  <li data-en="Bidirectional — controller monitors reader health" data-ar="ثنائي الاتجاه — وحدة التحكم تراقب صحة القارئ">Bidirectional — controller monitors reader health</li>
+                  <li data-en="Built-in tamper detection" data-ar="كشف التلاعب مدمج">Built-in tamper detection</li>
+                </ul>
+              </div>
+              <div class="pc-box">
+                <div class="pc-title cons" data-en="✗ Wiegand Disadvantages" data-ar="✗ عيوب Wiegand">✗ Wiegand Disadvantages</div>
+                <ul class="pc-list cons">
+                  <li data-en="No encryption — vulnerable to replay attacks" data-ar="لا تشفير — عرضة لهجمات إعادة التشغيل">No encryption — vulnerable to replay attacks</li>
+                  <li data-en="One-way — no reader health monitoring" data-ar="أحادي الاتجاه — لا مراقبة لصحة القارئ">One-way — no reader health monitoring</li>
+                  <li data-en="No tamper detection" data-ar="لا كشف للتلاعب">No tamper detection</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Problems & Solutions" data-ar="المشاكل والحلول">Problems & Solutions</div>
+            <div class="problem-item">
+              <div class="prob-label" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div>
+              <div class="prob-q" data-en="OSDP reader shows offline in management software" data-ar="قارئ OSDP يظهر غير متصل في برنامج الإدارة">OSDP reader shows offline in management software</div>
+              <div class="sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div>
+              <div class="sol-text" data-en="Verify RS-485 polarity (A/B lines may be swapped), check end-of-line termination resistor, confirm device address matches controller." data-ar="تحقق من قطبية RS-485 (قد تكون خطوط A/B مقلوبة)، تحقق من مقاومة الإنهاء في نهاية الخط، تأكد من تطابق عنوان الجهاز مع وحدة التحكم.">Verify RS-485 polarity (A/B lines may be swapped), check end-of-line termination resistor, confirm device address matches controller.</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="q-card" data-section="ac">
+        <div class="q-header" onclick="toggleCard(this)">
+          <span class="q-num">Q3</span>
+          <span class="q-text" data-en="A client has 50 doors across 3 floors. How would you design the cabling architecture?" data-ar="لدى العميل 50 باباً على 3 طوابق. كيف ستصمم بنية الكابلات؟">A client has 50 doors across 3 floors. How would you design the cabling architecture?</span>
+          <span class="q-arrow">▶</span>
+        </div>
+        <div class="q-answer"><div class="answer-body">
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Complete Answer" data-ar="الإجابة الكاملة">Complete Answer</div>
+            <div class="ans-text" data-en="Use a <strong>star topology</strong> from a central IDF per floor. Each door gets its own dedicated homerun cable back to the floor IDF. Cable types: CAT6 for IP controllers, 22/4 shielded for readers, 18/2 shielded for lock power. Each controller handles 4–8 doors. Floor IDFs connect to main MDF via fiber. Always label cables at both ends and leave 10% spare capacity." data-ar="استخدم <strong>طبولوجيا النجمة (Star Topology)</strong> من غرفة توزيع مركزية (IDF) لكل طابق. لكل باب كابل منفصل يعود إلى IDF الطابق. أنواع الكابلات: CAT6 لوحدات التحكم IP، 22/4 مدرع للقارئات، 18/2 مدرع لطاقة الأقفال. كل وحدة تحكم تدير 4-8 أبواب. يتصل IDF كل طابق بـ MDF الرئيسي عبر الألياف الضوئية. ارسم تسميات على جميع الكابلات من طرفيها واترك 10% طاقة احتياطية للتوسع.">Use a <strong>star topology</strong> from a central IDF per floor. Each door gets its own homerun cable. CAT6 for IP controllers, 22/4 shielded for readers, 18/2 shielded for lock power. Floor IDFs connect to MDF via fiber.</div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Key Devices & Cables" data-ar="الأجهزة والكابلات الرئيسية">Key Devices & Cables</div>
+            <div class="devices-grid">
+              <span class="device-pill">Controller panels (HID / Honeywell)</span>
+              <span class="device-pill">12V DC power supplies</span>
+              <span class="device-pill">UPS per panel</span>
+              <span class="device-pill">CAT6 (IP controllers)</span>
+              <span class="device-pill">22/4 Shielded (readers)</span>
+              <span class="device-pill">18/2 Shielded (lock power)</span>
+            </div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Problems & Solutions" data-ar="المشاكل والحلول">Problems & Solutions</div>
+            <div class="problem-item">
+              <div class="prob-label" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div>
+              <div class="prob-q" data-en="Voltage drop on long cable runs — lock releases under load" data-ar="انخفاض الجهد على مسافات الكابلات الطويلة — القفل ينفتح تحت الحمل">Voltage drop on long cable runs — lock releases under load</div>
+              <div class="sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div>
+              <div class="sol-text" data-en="Use 18AWG max 50m for 12V, switch to 16AWG for longer runs, or add a local power supply closer to the door cluster." data-ar="استخدم 18AWG لمسافة أقصاها 50م للجهد 12V، انتقل إلى 16AWG للمسافات الأطول، أو أضف مزود طاقة محلياً قريباً من مجموعة الأبواب.">Use 18AWG max 50m for 12V, switch to 16AWG for longer runs, or add a local power supply near the door cluster.</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="q-card" data-section="ac">
+        <div class="q-header" onclick="toggleCard(this)">
+          <span class="q-num">Q4</span>
+          <span class="q-text" data-en="What is anti-passback and when would you enable it?" data-ar="ما هو الـ Anti-Passback ومتى تقوم بتفعيله؟">What is anti-passback and when would you enable it?</span>
+          <span class="q-arrow">▶</span>
+        </div>
+        <div class="q-answer"><div class="answer-body">
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Complete Answer" data-ar="الإجابة الكاملة">Complete Answer</div>
+            <div class="ans-text" data-en="<strong>Anti-passback</strong> prevents a credential from being used twice in the same direction without performing the opposite action first. Hard APB denies access outright. Soft APB grants access but logs the violation. Enable it for: server rooms, cash vaults, data centers, parking garages — anywhere tailgating must be prevented. Requires both entry AND exit readers." data-ar="<strong>Anti-Passback</strong> يمنع استخدام بيانات الاعتماد مرتين في نفس الاتجاه دون تنفيذ الحركة المعاكسة أولاً. Hard APB يرفض الدخول مباشرة. Soft APB يمنح الدخول لكن يسجل المخالفة. فعّله في: غرف السيرفرات، خزائن النقد، مراكز البيانات، مواقف السيارات — في أي مكان يجب منع التسلل (Tailgating). يتطلب قارئات دخول وخروج معاً."><strong>Anti-passback</strong> prevents a credential from being used twice in the same direction. Hard APB denies access. Soft APB logs the violation. Enable for server rooms, vaults, data centers, parking. Requires entry AND exit readers.</div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Problems & Solutions" data-ar="المشاكل والحلول">Problems & Solutions</div>
+            <div class="problem-item">
+              <div class="prob-label" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div>
+              <div class="prob-q" data-en="Employee stuck — denied entry due to anti-passback violation" data-ar="موظف محجوب — رُفض دخوله بسبب مخالفة Anti-Passback">Employee stuck — denied entry due to anti-passback violation</div>
+              <div class="sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div>
+              <div class="sol-text" data-en="Run APB reset command from management software for that credential. Train staff on proper entry/exit procedure." data-ar="نفّذ أمر إعادة تعيين APB من برنامج الإدارة لبيانات اعتماد ذلك الموظف. درّب الموظفين على إجراء الدخول والخروج الصحيح.">Run APB reset command from management software for that credential. Train staff on proper entry/exit procedure.</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="q-card" data-section="ac">
+        <div class="q-header" onclick="toggleCard(this)">
+          <span class="q-num">Q5</span>
+          <span class="q-text" data-en="What happens to access control doors during a fire alarm? How do you integrate with fire systems?" data-ar="ماذا يحدث لأبواب التحكم بالدخول عند تشغيل إنذار الحريق؟ وكيف تتكامل مع أنظمة الإطفاء؟">What happens to access control doors during a fire alarm? How do you integrate with fire systems?</span>
+          <span class="q-arrow">▶</span>
+        </div>
+        <div class="q-answer"><div class="answer-body">
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Complete Answer" data-ar="الإجابة الكاملة">Complete Answer</div>
+            <div class="ans-text" data-en="This is a critical life-safety requirement. All mag-locks on egress paths <strong>must fail-safe</strong> — releasing when power is cut. Connect the fire alarm panel relay output to the mag-lock power supply input. When fire alarm triggers, it cuts power, releasing all exit doors. <strong>Never use fail-secure locks on fire egress doors.</strong> Integrate via dry contact relays. Follow NFPA 101 and Saudi Civil Defense regulations." data-ar="هذا متطلب سلامة حيوي. يجب أن تكون جميع الأقفال المغناطيسية على مسارات الإخلاء من النوع <strong>Fail-Safe</strong> — تنفتح عند انقطاع الكهرباء. وصّل مخرج التتابع (Relay) بلوحة إنذار الحريق إلى مدخل مزود طاقة الأقفال المغناطيسية. عند تشغيل إنذار الحريق، ينقطع التيار وتنفتح جميع أبواب الخروج. <strong>لا تستخدم أبداً أقفال Fail-Secure على أبواب مسارات الإخلاء.</strong> اتبع اشتراطات NFPA 101 والدفاع المدني السعودي.">All mag-locks on egress paths must <strong>fail-safe</strong> — releasing when power is cut. Connect fire alarm relay to mag-lock power supply. When alarm triggers, power cuts, all exit doors release. <strong>Never use fail-secure on egress doors.</strong></div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Key Devices" data-ar="الأجهزة الرئيسية">Key Devices</div>
+            <div class="devices-grid">
+              <span class="device-pill" data-en="Fail-safe mag-locks" data-ar="أقفال مغناطيسية Fail-Safe">Fail-safe mag-locks</span>
+              <span class="device-pill" data-en="Fire alarm relay modules" data-ar="وحدات تتابع إنذار الحريق">Fire alarm relay modules</span>
+              <span class="device-pill" data-en="UPS with fire alarm cutoff relay" data-ar="UPS مع تتابع قطع إنذار الحريق">UPS with fire alarm cutoff relay</span>
+            </div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Problems & Solutions" data-ar="المشاكل والحلول">Problems & Solutions</div>
+            <div class="problem-item">
+              <div class="prob-label" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div>
+              <div class="prob-q" data-en="Doors not releasing during fire drill test" data-ar="الأبواب لا تُفتح أثناء اختبار تمرين الإخلاء">Doors not releasing during fire drill test</div>
+              <div class="sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div>
+              <div class="sol-text" data-en="Test relay output voltage from fire panel (should drop to 0V on alarm), check wiring to power supply, verify NC vs NO relay configuration." data-ar="اختبر جهد مخرج التتابع من لوحة الحريق (يجب أن يصل إلى 0V عند الإنذار)، تحقق من الأسلاك إلى مزود الطاقة، تأكد من تكوين التتابع NC مقابل NO.">Test relay output voltage from fire panel (should drop to 0V on alarm), check wiring to power supply, verify NC vs NO relay configuration.</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+    </div><!-- /qs-ac -->
+  </div>
+
+  <!-- ══════════ DOMAIN 2: CCTV ══════════ -->
+  <div class="domain-section" id="cctv" style="--domain-color: var(--accent-cctv); --domain-dim: var(--accent-cctv-dim); --domain-border: rgba(245,158,11,0.25)">
+    <div class="domain-header">
+      <div class="domain-icon">📷</div>
+      <div>
+        <div class="domain-title" data-en="CCTV Systems" data-ar="أنظمة كاميرات المراقبة">CCTV Systems</div>
+        <div class="domain-subtitle" data-en="5 questions — Analog vs IP, Storage, Lens, ONVIF, Troubleshooting" data-ar="5 أسئلة — تناظري مقابل IP، التخزين، العدسات، ONVIF، استكشاف الأخطاء">5 questions — Analog vs IP, Storage, Lens, ONVIF, Troubleshooting</div>
+      </div>
+      <div class="domain-line"></div>
+    </div>
+    <div class="expand-row">
+      <button class="expand-btn" onclick="expandSection('cctv')" data-en="Expand all" data-ar="توسيع الكل">Expand all</button>
+      <button class="expand-btn" onclick="collapseSection('cctv')" data-en="Collapse all" data-ar="طي الكل">Collapse all</button>
+    </div>
+    <div id="qs-cctv">
+
+      <div class="q-card" data-section="cctv">
+        <div class="q-header" onclick="toggleCard(this)">
+          <span class="q-num">Q6</span>
+          <span class="q-text" data-en="Compare analog CCTV (AHD/TVI/CVI) vs IP cameras. When would you use each?" data-ar="قارن بين كاميرات المراقبة التناظرية (AHD/TVI/CVI) وكاميرات IP. متى تستخدم كل نوع؟">Compare analog CCTV (AHD/TVI/CVI) vs IP cameras. When would you use each?</span>
+          <span class="q-arrow">▶</span>
+        </div>
+        <div class="q-answer"><div class="answer-body">
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Complete Answer" data-ar="الإجابة الكاملة">Complete Answer</div>
+            <div class="ans-text" data-en="<strong>Analog HD (AHD, TVI, CVI)</strong> transmits over coaxial cable — up to 8MP, lower cost, no analytics. <strong>IP cameras</strong> transmit over CAT6/PoE — up to 4K, AI analytics (face, LPR), two-way audio, scalable. Use analog HD to upgrade existing coax infrastructure cheaply. Use IP for all new installations requiring smart features." data-ar="<strong>الكاميرات التناظرية عالية الدقة (AHD, TVI, CVI)</strong> تنقل الصورة عبر الكابل المحوري — تصل إلى 8 ميجابكسل، تكلفة أقل، بدون تحليل ذكي. <strong>كاميرات IP</strong> تنقل عبر CAT6/PoE — تصل إلى 4K، تحليل ذكاء اصطناعي (وجه، لوحة ترخيص)، صوت ثنائي الاتجاه، قابلة للتوسع. استخدم التناظري لترقية البنية التحتية الحالية بتكلفة أقل. استخدم IP لجميع التركيبات الجديدة التي تتطلب ميزات ذكية."><strong>Analog HD</strong> uses coax cable, up to 8MP, lower cost, no analytics. <strong>IP cameras</strong> use CAT6, up to 4K, AI analytics, PoE. Use analog to upgrade existing coax. Use IP for all new installations.</div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Key Devices" data-ar="الأجهزة الرئيسية">Key Devices</div>
+            <div class="devices-grid">
+              <span class="device-pill">AHD/TVI cameras + DVR</span>
+              <span class="device-pill">IP cameras (Hikvision, Dahua, Axis)</span>
+              <span class="device-pill">NVR (Network Video Recorder)</span>
+              <span class="device-pill">Hybrid DVR</span>
+              <span class="device-pill">PoE switches for IP</span>
+            </div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Problems & Solutions" data-ar="المشاكل والحلول">Problems & Solutions</div>
+            <div class="problem-item">
+              <div class="prob-label" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div>
+              <div class="prob-q" data-en="IP camera shows on network but no video in NVR" data-ar="الكاميرا IP تظهر على الشبكة ولكن لا يوجد فيديو في NVR">IP camera shows on network but no video in NVR</div>
+              <div class="sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div>
+              <div class="sol-text" data-en="Check camera IP vs NVR subnet, verify ONVIF/RTSP credentials, test with VLC using camera RTSP URL directly." data-ar="تحقق من IP الكاميرا مقابل الشبكة الفرعية لـ NVR، تحقق من بيانات اعتماد ONVIF/RTSP، اختبر باستخدام VLC مع RTSP URL الكاميرا مباشرة.">Check camera IP vs NVR subnet, verify ONVIF/RTSP credentials, test with VLC using camera RTSP URL directly.</div>
+            </div>
+            <div class="problem-item">
+              <div class="prob-label" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div>
+              <div class="prob-q" data-en="Analog camera has horizontal interference lines" data-ar="الكاميرا التناظرية تظهر خطوطاً أفقية (تداخل)">Analog camera has horizontal interference lines</div>
+              <div class="sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div>
+              <div class="sol-text" data-en="Check BNC connectors for corrosion, test for ground loops, verify cable continuity, check power supply quality." data-ar="تحقق من موصلات BNC من الصدأ، اختبر وجود حلقات أرضية (Ground Loops)، تحقق من استمرارية الكابل، تحقق من جودة مزود الطاقة.">Check BNC connectors for corrosion, test for ground loops, verify cable continuity, check power supply quality.</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="q-card" data-section="cctv">
+        <div class="q-header" onclick="toggleCard(this)">
+          <span class="q-num">Q7</span>
+          <span class="q-text" data-en="How do you calculate storage requirements for a CCTV project?" data-ar="كيف تحسب متطلبات التخزين لمشروع كاميرات المراقبة؟">How do you calculate storage requirements for a CCTV project?</span>
+          <span class="q-arrow">▶</span>
+        </div>
+        <div class="q-answer"><div class="answer-body">
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Complete Answer" data-ar="الإجابة الكاملة">Complete Answer</div>
+            <div class="ans-text" data-en="<strong>Formula:</strong> Bitrate (Mbps) × Cameras × Hours × Days ÷ 8 × 3600 = bytes<br><br><strong>Example:</strong> 20 cameras × 4Mbps × 24h × 30 days ≈ 25.9 TB raw. Add 20% overhead. H.265 reduces storage by ~50% vs H.264. Motion recording reduces real-world usage 40–60%. Use RAID 1 (minimum) on NVR for critical sites." data-ar="<strong>المعادلة:</strong> معدل البت (Mbps) × عدد الكاميرات × الساعات × الأيام ÷ 8 × 3600 = البايتات<br><br><strong>مثال:</strong> 20 كاميرا × 4Mbps × 24 ساعة × 30 يوم ≈ 25.9 TB خام. أضف 20% احتياطي. H.265 يقلل التخزين بحوالي 50% مقارنةً بـ H.264. التسجيل بناءً على الحركة يقلل الاستخدام الفعلي 40-60%. استخدم RAID 1 كحد أدنى على NVR للمواقع الحرجة."><strong>Formula:</strong> Bitrate × Cameras × Hours × Days ÷ 8 × 3600 = bytes. <strong>Example:</strong> 20 cams × 4Mbps × 24h × 30d ≈ 25.9TB. Add 20% overhead. H.265 saves ~50% storage. Use RAID 1 on NVR.</div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Key Devices" data-ar="الأجهزة الرئيسية">Key Devices</div>
+            <div class="devices-grid">
+              <span class="device-pill">NVR with RAID</span>
+              <span class="device-pill">WD Purple surveillance HDDs</span>
+              <span class="device-pill">Seagate SkyHawk HDDs</span>
+              <span class="device-pill">Enterprise NAS</span>
+            </div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Problems & Solutions" data-ar="المشاكل والحلول">Problems & Solutions</div>
+            <div class="problem-item">
+              <div class="prob-label" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div>
+              <div class="prob-q" data-en="NVR HDD full — footage overwriting before required retention" data-ar="HDD الـ NVR ممتلئ — يتم الكتابة فوق اللقطات قبل فترة الاحتفاظ المطلوبة">NVR HDD full — footage overwriting before required retention</div>
+              <div class="sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div>
+              <div class="sol-text" data-en="Enable H.265 encoding on all cameras, switch to motion-triggered recording off-hours, add more HDDs, or expand to external NAS via iSCSI." data-ar="فعّل ترميز H.265 على جميع الكاميرات، انتقل إلى التسجيل بناءً على الحركة خارج ساعات العمل، أضف المزيد من HDDs، أو قم بالتوسع إلى NAS خارجي عبر iSCSI.">Enable H.265, switch to motion-triggered recording off-hours, add more HDDs, or expand to external NAS via iSCSI.</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="q-card" data-section="cctv">
+        <div class="q-header" onclick="toggleCard(this)">
+          <span class="q-num">Q8</span>
+          <span class="q-text" data-en="What factors affect camera placement and lens selection?" data-ar="ما العوامل التي تؤثر على تحديد موقع الكاميرا واختيار العدسة؟">What factors affect camera placement and lens selection?</span>
+          <span class="q-arrow">▶</span>
+        </div>
+        <div class="q-answer"><div class="answer-body">
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Complete Answer" data-ar="الإجابة الكاملة">Complete Answer</div>
+            <div class="ans-text" data-en="(1) <strong>Field of view</strong> — 2.8mm wide-angle for corridors, varifocal 2.8–12mm flexible, 25mm+ telephoto for LPR. (2) <strong>Lighting</strong> — IR range must match distance, WDR essential for backlit scenes. (3) <strong>Height</strong> — 2.5–3m for face capture, above 4m loses face detail. (4) <strong>Vandal resistance</strong> — IK10 for low mounting. (5) <strong>IP66/67</strong> weatherproofing for outdoor cameras." data-ar="(1) <strong>مجال الرؤية (FOV)</strong> — 2.8mm زاوية واسعة للممرات، 2.8-12mm متغير للمرونة، 25mm+ تيليفوتو للوحات الترخيص. (2) <strong>الإضاءة</strong> — نطاق الأشعة تحت الحمراء يجب أن يتوافق مع المسافة، WDR ضروري للمشاهد ذات الإضاءة الخلفية. (3) <strong>الارتفاع</strong> — 2.5-3م لالتقاط الوجوه، فوق 4م يفقد تفاصيل الوجه. (4) <strong>مقاومة التخريب</strong> — IK10 للتركيب المنخفض. (5) <strong>IP66/67</strong> للحماية من العوامل الجوية للكاميرات الخارجية.">(1) <strong>Field of view</strong>: 2.8mm wide, varifocal 2.8–12mm, 25mm+ telephoto for LPR. (2) <strong>Lighting</strong>: IR range match, WDR for backlit. (3) <strong>Height</strong>: 2.5–3m for faces, above 4m loses detail. (4) <strong>IK10</strong> vandal resistance. (5) <strong>IP66/67</strong> outdoor rating.</div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Key Devices" data-ar="الأجهزة الرئيسية">Key Devices</div>
+            <div class="devices-grid">
+              <span class="device-pill" data-en="Fixed dome (2.8mm, 4mm, 6mm)" data-ar="كاميرا دوم ثابتة (2.8mm, 4mm, 6mm)">Fixed dome (2.8mm, 4mm, 6mm)</span>
+              <span class="device-pill" data-en="Varifocal bullet cameras" data-ar="كاميرات بوليت متغيرة البؤرة">Varifocal bullet cameras</span>
+              <span class="device-pill" data-en="PTZ cameras" data-ar="كاميرات PTZ">PTZ cameras</span>
+              <span class="device-pill" data-en="Fisheye 360° cameras" data-ar="كاميرات سمكة العين 360°">Fisheye 360° cameras</span>
+            </div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Problems & Solutions" data-ar="المشاكل والحلول">Problems & Solutions</div>
+            <div class="problem-item">
+              <div class="prob-label" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div>
+              <div class="prob-q" data-en="Faces not identifiable at entrance camera" data-ar="الوجوه غير قابلة للتعرف في كاميرا المدخل">Faces not identifiable at entrance camera</div>
+              <div class="sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div>
+              <div class="sol-text" data-en="Lower camera to max 2.8m, use 4mm or 6mm lens, enable WDR, add a dedicated face-capture camera aimed at the approach path." data-ar="خفّض الكاميرا إلى 2.8م كحد أقصى، استخدم عدسة 4mm أو 6mm، فعّل WDR، أضف كاميرا مخصصة لالتقاط الوجوه موجهة نحو مسار الاقتراب.">Lower camera to max 2.8m, use 4mm or 6mm lens, enable WDR, consider a dedicated face-capture camera.</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="q-card" data-section="cctv">
+        <div class="q-header" onclick="toggleCard(this)">
+          <span class="q-num">Q9</span>
+          <span class="q-text" data-en="What is ONVIF and why is it important in CCTV installations?" data-ar="ما هو ONVIF ولماذا هو مهم في تركيبات كاميرات المراقبة؟">What is ONVIF and why is it important in CCTV installations?</span>
+          <span class="q-arrow">▶</span>
+        </div>
+        <div class="q-answer"><div class="answer-body">
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Complete Answer" data-ar="الإجابة الكاملة">Complete Answer</div>
+            <div class="ans-text" data-en="<strong>ONVIF</strong> (Open Network Video Interface Forum) is an open standard allowing cameras and NVRs from different manufacturers to interoperate. <strong>Profile S</strong> = live streaming + PTZ. <strong>Profile G</strong> = edge storage. <strong>Profile T</strong> = H.265 + HTTPS. Always verify ONVIF version compatibility. Sometimes using a direct RTSP URL is more reliable than ONVIF auto-discovery for cross-brand setups." data-ar="<strong>ONVIF</strong> (Open Network Video Interface Forum) هو معيار مفتوح يسمح للكاميرات وأجهزة NVR من مصنعين مختلفين بالتشغيل البيني. <strong>Profile S</strong> = البث المباشر + PTZ. <strong>Profile G</strong> = التخزين الطرفي. <strong>Profile T</strong> = H.265 + HTTPS. تحقق دائماً من توافق إصدار ONVIF. في بعض الأحيان استخدام RTSP URL مباشرةً أكثر موثوقية من الاكتشاف التلقائي لـ ONVIF عند دمج أجهزة من ماركات مختلفة."><strong>ONVIF</strong> allows cameras and NVRs from different brands to interoperate. Profile S = streaming+PTZ. Profile G = edge storage. Profile T = H.265+HTTPS. Verify version compatibility; use direct RTSP URL when auto-discovery fails.</div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Problems & Solutions" data-ar="المشاكل والحلول">Problems & Solutions</div>
+            <div class="problem-item">
+              <div class="prob-label" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div>
+              <div class="prob-q" data-en="ONVIF camera streams at wrong resolution or codec" data-ar="كاميرا ONVIF تبث بدقة أو كودك خاطئ">ONVIF camera streams at wrong resolution or codec</div>
+              <div class="sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div>
+              <div class="sol-text" data-en="Use camera's direct RTSP URL (rtsp://user:pass@IP/stream1). Manually configure stream parameters in NVR to match camera output." data-ar="استخدم RTSP URL المباشر للكاميرا (rtsp://user:pass@IP/stream1). اضبط معلمات البث يدوياً في NVR لتطابق إخراج الكاميرا.">Use camera's direct RTSP URL (rtsp://user:pass@IP/stream1). Manually configure stream parameters in NVR.</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="q-card" data-section="cctv">
+        <div class="q-header" onclick="toggleCard(this)">
+          <span class="q-num">Q10</span>
+          <span class="q-text" data-en="A parking lot camera shows good video during the day but completely black at night. How do you troubleshoot?" data-ar="كاميرا موقف السيارات تعطي صورة جيدة نهاراً لكن سوداء كاملاً ليلاً. كيف تعالج المشكلة؟">A parking lot camera shows good video during the day but completely black at night. How do you troubleshoot?</span>
+          <span class="q-arrow">▶</span>
+        </div>
+        <div class="q-answer"><div class="answer-body">
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Step-by-step troubleshooting" data-ar="خطوات استكشاف الأخطاء وإصلاحها">Step-by-step troubleshooting</div>
+            <div class="ans-text" data-en="Step 1: Check IR LEDs — use a smartphone camera in darkness to see if IR light is emitting. Step 2: Verify day/night ICR filter switching to B&amp;W night mode automatically. Step 3: Check IR range (most 2MP cameras: 20–30m) — measure actual coverage distance needed. Step 4: Add external IR illuminators. Step 5: For ColorVu/Full-color cameras, verify minimum ambient light (0.001 lux) or add white light supplement." data-ar="الخطوة 1: تحقق من LED الأشعة تحت الحمراء — استخدم كاميرا هاتف في الظلام لمعرفة ما إذا كانت تصدر ضوء IR. الخطوة 2: تحقق من تبديل فلتر ICR للوضع الليلي بالأبيض والأسود تلقائياً. الخطوة 3: تحقق من نطاق IR (معظم كاميرات 2MP: 20-30م) — قِس المسافة الفعلية المطلوبة. الخطوة 4: أضف إضاءة IR خارجية. الخطوة 5: لكاميرات ColorVu/Full-color، تحقق من الحد الأدنى للضوء المحيط (0.001 lux) أو أضف إضاءة بيضاء إضافية.">Step 1: Check IR LEDs with smartphone. Step 2: Verify ICR filter switching to B&W mode. Step 3: Check IR range (20–30m typical). Step 4: Add external IR illuminators. Step 5: For ColorVu cameras, verify 0.001 lux minimum or add white light.</div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Key Devices" data-ar="الأجهزة الرئيسية">Key Devices</div>
+            <div class="devices-grid">
+              <span class="device-pill" data-en="External IR illuminators (40m/80m/120m)" data-ar="إضاءة IR خارجية (40م/80م/120م)">External IR illuminators (40m/80m/120m)</span>
+              <span class="device-pill">Hikvision ColorVu</span>
+              <span class="device-pill">Dahua Full-color</span>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+    </div><!-- /qs-cctv -->
+  </div>
+
+  <!-- ══════════ DOMAIN 3: ATTENDANCE ══════════ -->
+  <div class="domain-section" id="attendance" style="--domain-color: var(--accent-att); --domain-dim: var(--accent-att-dim); --domain-border: rgba(167,139,250,0.25)">
+    <div class="domain-header">
+      <div class="domain-icon">👆</div>
+      <div>
+        <div class="domain-title" data-en="Attendance & Fingerprint Systems" data-ar="أنظمة الحضور والبصمة">Attendance & Fingerprint Systems</div>
+        <div class="domain-subtitle" data-en="5 questions — Biometrics, HR Integration, Legal Compliance, Scalability" data-ar="5 أسئلة — البيومترية، تكامل الموارد البشرية، الامتثال القانوني، قابلية التوسع">5 questions — Biometrics, HR Integration, Legal Compliance, Scalability</div>
+      </div>
+      <div class="domain-line"></div>
+    </div>
+    <div class="expand-row">
+      <button class="expand-btn" onclick="expandSection('att')" data-en="Expand all" data-ar="توسيع الكل">Expand all</button>
+      <button class="expand-btn" onclick="collapseSection('att')" data-en="Collapse all" data-ar="طي الكل">Collapse all</button>
+    </div>
+    <div id="qs-att">
+
+      <div class="q-card" data-section="att">
+        <div class="q-header" onclick="toggleCard(this)">
+          <span class="q-num">Q11</span>
+          <span class="q-text" data-en="What types of biometric readers exist and what are their accuracy and use-case differences?" data-ar="ما أنواع القارئات البيومترية المتاحة وما الفرق في دقتها وحالات استخدامها؟">What types of biometric readers exist and what are their accuracy and use-case differences?</span>
+          <span class="q-arrow">▶</span>
+        </div>
+        <div class="q-answer"><div class="answer-body">
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Complete Answer" data-ar="الإجابة الكاملة">Complete Answer</div>
+            <div class="ans-text" data-en="<strong>Fingerprint</strong> — most common, FAR ~0.001%, FRR ~0.1%, fails with wet/dirty fingers. <strong>Face recognition</strong> — contactless, fast, post-COVID popular, struggles with masks/poor lighting. <strong>Iris</strong> — highest accuracy, airports/government, expensive. <strong>Palm vein</strong> — contactless, hygienic, hospitals/clean rooms. Recommendation: fingerprint for offices, face recognition for high-traffic factories, card as backup." data-ar="<strong>البصمة</strong> — الأكثر شيوعاً، FAR ~0.001%، FRR ~0.1%، تفشل مع الأصابع المبللة/المتسخة. <strong>التعرف على الوجه</strong> — لا تماس، سريع، شائع بعد كوفيد، يعاني مع الكمامات/الإضاءة الضعيفة. <strong>قزحية العين</strong> — أعلى دقة، المطارات/الحكومة، مكلف. <strong>أوردة الكف</strong> — لا تماس، صحي، المستشفيات/الغرف النظيفة. التوصية: البصمة للمكاتب، التعرف على الوجه للمصانع ذات الحركة العالية، البطاقة كبديل احتياطي."><strong>Fingerprint</strong>: FAR 0.001%, fails when wet/dirty. <strong>Face</strong>: contactless, struggles with masks. <strong>Iris</strong>: highest accuracy, expensive. <strong>Palm vein</strong>: hygienic, hospitals. Recommend fingerprint for offices, face for high-traffic.</div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Key Devices" data-ar="الأجهزة الرئيسية">Key Devices</div>
+            <div class="devices-grid">
+              <span class="device-pill">ZKTeco Pro Series</span>
+              <span class="device-pill">Suprema BioEntry W2</span>
+              <span class="device-pill">Hikvision DeepinView face terminal</span>
+              <span class="device-pill">HID Lumidigm (multispectral)</span>
+            </div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Problems & Solutions" data-ar="المشاكل والحلول">Problems & Solutions</div>
+            <div class="problem-item">
+              <div class="prob-label" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div>
+              <div class="prob-q" data-en="High false rejection rate for certain employees" data-ar="معدل رفض خاطئ مرتفع لموظفين معينين">High false rejection rate for certain employees</div>
+              <div class="sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div>
+              <div class="sol-text" data-en="Re-enroll with 3 samples, try different finger, check for skin conditions. Switch to face/card mode for affected users." data-ar="أعد التسجيل بـ 3 عينات، جرّب إصبعاً مختلفاً، تحقق من حالات الجلد. انتقل إلى وضع الوجه/البطاقة للمستخدمين المتأثرين.">Re-enroll with 3 samples, try different finger, check for skin conditions. Switch to face/card mode for affected users.</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="q-card" data-section="att">
+        <div class="q-header" onclick="toggleCard(this)">
+          <span class="q-num">Q12</span>
+          <span class="q-text" data-en="How do you integrate a fingerprint attendance system with HR/payroll software?" data-ar="كيف تدمج نظام حضور البصمة مع برامج الموارد البشرية/الرواتب؟">How do you integrate a fingerprint attendance system with HR/payroll software?</span>
+          <span class="q-arrow">▶</span>
+        </div>
+        <div class="q-answer"><div class="answer-body">
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Complete Answer" data-ar="الإجابة الكاملة">Complete Answer</div>
+            <div class="ans-text" data-en="Three methods: (1) <strong>Push SDK</strong> — ZKTeco ZKSDK pushes transactions in real-time to middleware. (2) <strong>Pull via database</strong> — software queries device periodically via TCP/IP. (3) <strong>Export/Import CSV</strong> — manual method. Key data fields: Employee ID, Timestamp, Device ID, Verification type, In/Out direction. Always map employee IDs consistently. Pilot with 10 employees before full rollout." data-ar="ثلاث طرق: (1) <strong>Push SDK</strong> — ZKTeco ZKSDK يدفع المعاملات في الوقت الفعلي إلى البرنامج الوسيط. (2) <strong>السحب عبر قاعدة البيانات</strong> — البرنامج يستعلم عن الجهاز بشكل دوري عبر TCP/IP. (3) <strong>تصدير/استيراد CSV</strong> — الطريقة اليدوية. حقول البيانات الرئيسية: رقم الموظف، الطابع الزمني، معرف الجهاز، نوع التحقق، اتجاه الدخول/الخروج. تأكد من تطابق أرقام الموظفين بين النظامين. ابدأ بـ 10 موظفين تجريبياً قبل الطرح الكامل.">Three methods: (1) <strong>Push SDK</strong> (real-time). (2) <strong>Pull via DB</strong> (periodic queries). (3) <strong>CSV export/import</strong> (manual). Always sync Employee IDs consistently. Pilot with 10 employees first.</div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Problems & Solutions" data-ar="المشاكل والحلول">Problems & Solutions</div>
+            <div class="problem-item">
+              <div class="prob-label" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div>
+              <div class="prob-q" data-en="Attendance records not appearing in payroll software" data-ar="سجلات الحضور لا تظهر في برنامج الرواتب">Attendance records not appearing in payroll software</div>
+              <div class="sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div>
+              <div class="sol-text" data-en="Verify employee ID mapping, check API logs for errors, confirm device clock is NTP-synced, re-sync historical data." data-ar="تحقق من تعيين أرقام الموظفين، تحقق من سجلات API للأخطاء، تأكد من مزامنة ساعة الجهاز مع NTP، أعد مزامنة البيانات التاريخية.">Verify employee ID mapping, check API logs for errors, confirm device clock is NTP-synced, re-sync historical data.</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="q-card" data-section="att">
+        <div class="q-header" onclick="toggleCard(this)">
+          <span class="q-num">Q13</span>
+          <span class="q-text" data-en="What are the legal considerations around biometric data storage in Saudi Arabia (PDPL)?" data-ar="ما الاعتبارات القانونية لتخزين البيانات البيومترية في المملكة العربية السعودية (نظام PDPL)؟">What are the legal considerations around biometric data storage in Saudi Arabia (PDPL)?</span>
+          <span class="q-arrow">▶</span>
+        </div>
+        <div class="q-answer"><div class="answer-body">
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Complete Answer" data-ar="الإجابة الكاملة">Complete Answer</div>
+            <div class="ans-text" data-en="Saudi Arabia's <strong>PDPL (Personal Data Protection Law, 2023)</strong> classifies biometric data as sensitive. Requirements: (1) Explicit employee consent must be documented. (2) Data must be stored within Saudi Arabia (data localization). (3) Purpose limitation — attendance data cannot be repurposed. (4) Store templates only, not raw fingerprint images. (5) Delete data when employment ends. (6) Encryption at rest and in transit." data-ar="<strong>نظام حماية البيانات الشخصية السعودي (PDPL، 2023)</strong> يصنّف البيانات البيومترية كبيانات حساسة. المتطلبات: (1) يجب توثيق موافقة الموظف الصريحة. (2) يجب تخزين البيانات داخل المملكة العربية السعودية (متطلب توطين البيانات). (3) تحديد الغرض — لا يمكن إعادة استخدام بيانات الحضور. (4) تخزين القوالب فقط وليس صور البصمة الفعلية. (5) حذف البيانات عند انتهاء الخدمة. (6) التشفير في حالة السكون وأثناء النقل."><strong>Saudi PDPL (2023)</strong> classifies biometric as sensitive data. Requirements: (1) Explicit consent. (2) Store within Saudi Arabia. (3) Purpose limitation. (4) Templates only, not raw images. (5) Delete when employment ends. (6) Encrypt at rest and in transit.</div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Problems & Solutions" data-ar="المشاكل والحلول">Problems & Solutions</div>
+            <div class="problem-item">
+              <div class="prob-label" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div>
+              <div class="prob-q" data-en="Client wants cloud-based biometric attendance" data-ar="العميل يريد نظام حضور بيومتري سحابي">Client wants cloud-based biometric attendance</div>
+              <div class="sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div>
+              <div class="sol-text" data-en="Verify provider has Saudi data centers (AWS Riyadh, Azure UAE). Use hybrid: local biometric processing on-premise, cloud for non-biometric analytics only." data-ar="تحقق من أن مزود الخدمة لديه مراكز بيانات في المملكة (AWS الرياض، Azure الإمارات). استخدم النهج الهجين: معالجة البيانات البيومترية محلياً، السحابة للتحليلات غير البيومترية فقط.">Verify provider has Saudi data centers (AWS Riyadh). Use hybrid: local biometric processing, cloud for non-biometric analytics only.</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="q-card" data-section="att">
+        <div class="q-header" onclick="toggleCard(this)">
+          <span class="q-num">Q14</span>
+          <span class="q-text" data-en="A factory has 500 employees all starting at 7am — causing a terminal queue. How do you solve it?" data-ar="مصنع لديه 500 موظف يبدأون جميعاً في الساعة 7 صباحاً — مما يسبب طابوراً طويلاً. كيف تحل المشكلة؟">A factory has 500 employees all starting at 7am — causing a terminal queue. How do you solve it?</span>
+          <span class="q-arrow">▶</span>
+        </div>
+        <div class="q-answer"><div class="answer-body">
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Complete Answer" data-ar="الإجابة الكاملة">Complete Answer</div>
+            <div class="ans-text" data-en="Solutions: (1) <strong>Multi-terminal deployment</strong> — add 3–4 terminals at different entrances. Rule: 1 terminal per 100–150 employees. (2) <strong>Face recognition terminals</strong> — 20–30 employees/min vs 10–15 for fingerprint. (3) <strong>Stagger shift times</strong> — 6:50am, 7:00am, 7:10am per department. (4) <strong>Turnstile integration</strong> — forces orderly single-file flow. Recommended: face recognition terminals for this scale." data-ar="الحلول: (1) <strong>نشر أجهزة متعددة</strong> — أضف 3-4 أجهزة في مداخل مختلفة. القاعدة: جهاز واحد لكل 100-150 موظف. (2) <strong>أجهزة التعرف على الوجه</strong> — 20-30 موظف/دقيقة مقابل 10-15 للبصمة. (3) <strong>توزيع أوقات الدوام</strong> — 6:50ص، 7:00ص، 7:10ص لكل قسم. (4) <strong>التكامل مع البوابات الدوّارة</strong> — يفرض طابوراً منتظماً. التوصية: أجهزة التعرف على الوجه لهذا الحجم.">Solutions: (1) Add 3–4 terminals (1 per 100–150 staff). (2) Switch to face recognition (20–30/min vs 10–15 for fingerprint). (3) Stagger shift times by 10 min. (4) Add turnstiles for orderly flow. Best choice: face recognition terminals.</div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Key Devices" data-ar="الأجهزة الرئيسية">Key Devices</div>
+            <div class="devices-grid">
+              <span class="device-pill">ZKTeco SpeedFace V5L</span>
+              <span class="device-pill" data-en="Turnstiles with integrated reader" data-ar="بوابات دوّارة مع قارئ مدمج">Turnstiles with integrated reader</span>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="q-card" data-section="att">
+        <div class="q-header" onclick="toggleCard(this)">
+          <span class="q-num">Q15</span>
+          <span class="q-text" data-en="Explain the difference between 1:1 verification and 1:N identification in biometric systems." data-ar="اشرح الفرق بين التحقق 1:1 والتعرف 1:N في الأنظمة البيومترية.">Explain the difference between 1:1 verification and 1:N identification in biometric systems.</span>
+          <span class="q-arrow">▶</span>
+        </div>
+        <div class="q-answer"><div class="answer-body">
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Complete Answer" data-ar="الإجابة الكاملة">Complete Answer</div>
+            <div class="ans-text" data-en="<strong>1:1 Verification:</strong> User presents card/PIN claiming identity, system compares to ONE template only — fast (&lt;1 sec), highly accurate. Best for fingerprint at scale. <strong>1:N Identification:</strong> User scans biometric only, system searches entire database — slower as database grows. Use 1:1 for fingerprint, reserve 1:N for AI face terminals (20,000+ faces)." data-ar="<strong>التحقق 1:1:</strong> المستخدم يقدم بطاقة/PIN مدعياً هويته، النظام يقارن مع قالب واحد فقط — سريع (&lt;1 ثانية)، دقيق للغاية. الأفضل للبصمة على نطاق واسع. <strong>التعرف 1:N:</strong> المستخدم يمسح البيومتريك فقط، النظام يبحث في قاعدة البيانات بالكامل — يبطأ مع نمو قاعدة البيانات. استخدم 1:1 للبصمة، احتفظ بـ 1:N لأجهزة الوجه بالذكاء الاصطناعي (20,000+ وجه)."><strong>1:1 Verification:</strong> Card/PIN + biometric — compares to ONE template, fast, accurate. Use for fingerprint at scale. <strong>1:N Identification:</strong> Biometric only — searches entire database, slower as it grows. Reserve 1:N for AI face terminals.</div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Problems & Solutions" data-ar="المشاكل والحلول">Problems & Solutions</div>
+            <div class="problem-item">
+              <div class="prob-label" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div>
+              <div class="prob-q" data-en="1:N identification becoming slow as database grows past 500" data-ar="التعرف 1:N يصبح بطيئاً مع نمو قاعدة البيانات فوق 500">1:N identification becoming slow as database grows past 500</div>
+              <div class="sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div>
+              <div class="sol-text" data-en="Upgrade to AI face terminal, segment database by building/floor, or switch to 1:1 card+finger mode." data-ar="الترقية إلى جهاز وجه بالذكاء الاصطناعي، تقسيم قاعدة البيانات حسب المبنى/الطابق، أو التحويل إلى وضع بطاقة+بصمة 1:1.">Upgrade to AI face terminal, segment DB by building/floor, or switch enrolled users to 1:1 card+finger mode.</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+    </div><!-- /qs-att -->
+  </div>
+
+  <!-- ══════════ DOMAIN 4: NETWORKING ══════════ -->
+  <div class="domain-section" id="networking" style="--domain-color: var(--accent-net); --domain-dim: var(--accent-net-dim); --domain-border: rgba(52,211,153,0.25)">
+    <div class="domain-header">
+      <div class="domain-icon">🌐</div>
+      <div>
+        <div class="domain-title" data-en="Networking" data-ar="الشبكات">Networking</div>
+        <div class="domain-subtitle" data-en="5 questions — Topology, PoE, VLANs, Cable Limits, Security" data-ar="5 أسئلة — الطبولوجيا، PoE، الشبكات الافتراضية، حدود الكابلات، الأمان">5 questions — Topology, PoE, VLANs, Cable Limits, Security</div>
+      </div>
+      <div class="domain-line"></div>
+    </div>
+    <div class="expand-row">
+      <button class="expand-btn" onclick="expandSection('net')" data-en="Expand all" data-ar="توسيع الكل">Expand all</button>
+      <button class="expand-btn" onclick="collapseSection('net')" data-en="Collapse all" data-ar="طي الكل">Collapse all</button>
+    </div>
+    <div id="qs-net">
+
+      <div class="q-card" data-section="net">
+        <div class="q-header" onclick="toggleCard(this)">
+          <span class="q-num">Q16</span>
+          <span class="q-text" data-en="You're installing CCTV across 6 floors. How do you design the network topology for reliable video?" data-ar="أنت تركّب كاميرات مراقبة على 6 طوابق. كيف تصمم طبولوجيا الشبكة لضمان بث الفيديو بشكل موثوق؟">You're installing CCTV across 6 floors. How do you design the network topology for reliable video?</span>
+          <span class="q-arrow">▶</span>
+        </div>
+        <div class="q-answer"><div class="answer-body">
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Complete Answer" data-ar="الإجابة الكاملة">Complete Answer</div>
+            <div class="ans-text" data-en="<strong>Three-tier hierarchy:</strong> (1) Access layer — managed PoE switches per floor → cameras. (2) Distribution layer — floor switches → core via fiber (1Gbps/10Gbps). (3) Core layer — core switch → NVR server. Bandwidth: 20 cameras × 4Mbps = 80Mbps/floor; 1Gbps fiber gives 12x headroom. Assign cameras to dedicated VLAN. Enable QoS for video priority." data-ar="<strong>التصميم الهرمي ثلاثي الطبقات:</strong> (1) طبقة الوصول — مفاتيح PoE مُدارة في كل طابق ← الكاميرات. (2) طبقة التوزيع — مفاتيح الطوابق ← المفتاح الأساسي عبر الألياف (1Gbps/10Gbps). (3) الطبقة الأساسية — المفتاح الأساسي ← سيرفر NVR. عرض النطاق: 20 كاميرا × 4Mbps = 80Mbps/طابق؛ ألياف 1Gbps تعطي هامشاً 12x. خصص VLAN منفصل للكاميرات. فعّل QoS لإعطاء الأولوية لحركة الفيديو."><strong>Three-tier:</strong> (1) Access: PoE switches per floor. (2) Distribution: fiber uplinks 1/10Gbps. (3) Core: NVR server. Bandwidth: 20 cams × 4Mbps = 80Mbps/floor. Dedicated VLAN + QoS for video.</div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Key Devices" data-ar="الأجهزة الرئيسية">Key Devices</div>
+            <div class="devices-grid">
+              <span class="device-pill" data-en="Managed PoE switches (Cisco SG, UniFi)" data-ar="مفاتيح PoE مُدارة (Cisco SG, UniFi)">Managed PoE switches (Cisco SG, UniFi)</span>
+              <span class="device-pill" data-en="Single-mode fiber (inter-floor)" data-ar="ألياف ضوئية أحادية الوضع (بين الطوابق)">Single-mode fiber (inter-floor)</span>
+              <span class="device-pill" data-en="Core switch (10Gbps)" data-ar="مفتاح أساسي (10Gbps)">Core switch (10Gbps)</span>
+            </div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Problems & Solutions" data-ar="المشاكل والحلول">Problems & Solutions</div>
+            <div class="problem-item">
+              <div class="prob-label" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div>
+              <div class="prob-q" data-en="Cameras dropping intermittently — packet loss on floor switch" data-ar="الكاميرات تنقطع بشكل متقطع — فقدان حزم على مفتاح الطابق">Cameras dropping intermittently — packet loss on floor switch</div>
+              <div class="sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div>
+              <div class="sol-text" data-en="Check total camera wattage vs switch PoE budget. Enable RSTP to prevent loops. Check for duplex mismatch on uplinks." data-ar="تحقق من إجمالي استهلاك الكاميرات مقابل ميزانية PoE للمفتاح. فعّل RSTP لمنع الحلقات. تحقق من عدم تطابق Duplex على وصلات الرفع.">Check total wattage vs PoE budget. Enable RSTP to prevent loops. Check for duplex mismatch on uplinks.</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="q-card" data-section="net">
+        <div class="q-header" onclick="toggleCard(this)">
+          <span class="q-num">Q17</span>
+          <span class="q-text" data-en="What is PoE and PoE+? How do you calculate the PoE budget for a project?" data-ar="ما هو PoE وPoE+؟ وكيف تحسب ميزانية PoE لمشروع ما؟">What is PoE and PoE+? How do you calculate the PoE budget for a project?</span>
+          <span class="q-arrow">▶</span>
+        </div>
+        <div class="q-answer"><div class="answer-body">
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Complete Answer" data-ar="الإجابة الكاملة">Complete Answer</div>
+            <div class="ans-text" data-en="<strong>PoE IEEE 802.3af:</strong> max 15.4W/port (12.95W at device). <strong>PoE+ IEEE 802.3at:</strong> max 30W/port (25.5W at device). <strong>PoE++ IEEE 802.3bt:</strong> 60–90W for PTZ/panels. <strong>Budget formula:</strong> Total device wattage × 1.2 (20% overhead) = minimum switch PoE budget. Example: 16 cameras × 12W × 1.2 = 230W minimum switch budget." data-ar="<strong>PoE IEEE 802.3af:</strong> أقصى 15.4W/منفذ (12.95W عند الجهاز). <strong>PoE+ IEEE 802.3at:</strong> أقصى 30W/منفذ (25.5W عند الجهاز). <strong>PoE++ IEEE 802.3bt:</strong> 60-90W لكاميرات PTZ واللوحات. <strong>معادلة الميزانية:</strong> إجمالي استهلاك الأجهزة × 1.2 (احتياطي 20%) = الحد الأدنى لميزانية PoE للمفتاح. مثال: 16 كاميرا × 12W × 1.2 = 230W حد أدنى."><strong>PoE 802.3af:</strong> 15.4W/port. <strong>PoE+ 802.3at:</strong> 30W/port. <strong>PoE++ 802.3bt:</strong> 60–90W. Budget: total wattage × 1.2 = minimum switch budget. Example: 16 cams × 12W × 1.2 = 230W.</div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Problems & Solutions" data-ar="المشاكل والحلول">Problems & Solutions</div>
+            <div class="problem-item">
+              <div class="prob-label" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div>
+              <div class="prob-q" data-en="PTZ camera powers up but restarts every few minutes" data-ar="كاميرا PTZ تعمل لكن تعيد التشغيل كل بضع دقائق">PTZ camera powers up but restarts every few minutes</div>
+              <div class="sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div>
+              <div class="sol-text" data-en="PTZ needs 25–30W; switch may only provide 15W. Use a dedicated PoE+ injector or upgrade switch to PoE+ (802.3at)." data-ar="PTZ تحتاج 25-30W؛ المفتاح قد يوفر 15W فقط. استخدم حاقن PoE+ مخصص أو قم بترقية المفتاح إلى PoE+ (802.3at).">PTZ needs 25–30W; switch may only give 15W. Use a dedicated PoE+ injector or upgrade switch to PoE+ 802.3at.</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="q-card" data-section="net">
+        <div class="q-header" onclick="toggleCard(this)">
+          <span class="q-num">Q18</span>
+          <span class="q-text" data-en="A client's access control is on the same network as office computers — causing issues. What do you recommend?" data-ar="نظام التحكم بالدخول للعميل على نفس شبكة أجهزة الكمبيوتر المكتبية — مما يسبب مشاكل. ماذا توصي؟">A client's access control is on the same network as office computers — causing issues. What do you recommend?</span>
+          <span class="q-arrow">▶</span>
+        </div>
+        <div class="q-answer"><div class="answer-body">
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Complete Answer" data-ar="الإجابة الكاملة">Complete Answer</div>
+            <div class="ans-text" data-en="<strong>VLAN segmentation</strong> is the solution. Security systems must never share a Layer 2 broadcast domain with corporate devices. Design: VLAN 10 — corporate, VLAN 20 — CCTV, VLAN 30 — access control, VLAN 40 — VoIP. Inter-VLAN routing via Layer 3 switch/firewall with ACLs — only specific allowed traffic crosses. Corporate users cannot reach cameras; admin PC can reach controllers." data-ar="<strong>تقسيم الشبكة باستخدام VLAN</strong> هو الحل. يجب ألا تشارك أنظمة الأمان نطاق البث Layer 2 مع أجهزة الشركة. التصميم: VLAN 10 — شبكة الشركة، VLAN 20 — كاميرات المراقبة، VLAN 30 — التحكم بالدخول، VLAN 40 — VoIP. التوجيه بين VLANs عبر مفتاح Layer 3/جدار حماية مع ACL — فقط حركة المرور المسموح بها تعبر. موظفو الشركة لا يمكنهم الوصول للكاميرات؛ الكمبيوتر الخاص بالمسؤول يمكنه الوصول لوحدات التحكم."><strong>VLAN segmentation:</strong> VLAN 10 corporate, VLAN 20 CCTV, VLAN 30 access control, VLAN 40 VoIP. Layer 3 routing with ACLs — only permitted traffic crosses. Corporate can't reach cameras; admin can reach controllers.</div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Problems & Solutions" data-ar="المشاكل والحلول">Problems & Solutions</div>
+            <div class="problem-item">
+              <div class="prob-label" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div>
+              <div class="prob-q" data-en="After VLAN setup, access control software can't reach controllers" data-ar="بعد إعداد VLAN، برنامج التحكم بالدخول لا يصل لوحدات التحكم">After VLAN setup, access control software can't reach controllers</div>
+              <div class="sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div>
+              <div class="sol-text" data-en="Add inter-VLAN ACL rule allowing the specific management server IP to reach controller subnet on required TCP ports (4001, 4002 for HID)." data-ar="أضف قاعدة ACL بين VLANs تسمح لـ IP سيرفر الإدارة المحدد بالوصول إلى شبكة وحدات التحكم على منافذ TCP المطلوبة (4001، 4002 لـ HID).">Add inter-VLAN ACL allowing the management server IP to reach controller subnet on TCP ports 4001, 4002 (HID).</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="q-card" data-section="net">
+        <div class="q-header" onclick="toggleCard(this)">
+          <span class="q-num">Q19</span>
+          <span class="q-text" data-en="What is the maximum CAT6 cable run and what do you do when you need to go farther?" data-ar="ما الحد الأقصى لمسافة كابل CAT6 وماذا تفعل إذا احتجت لمسافة أبعد؟">What is the maximum CAT6 cable run and what do you do when you need to go farther?</span>
+          <span class="q-arrow">▶</span>
+        </div>
+        <div class="q-answer"><div class="answer-body">
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Complete Answer" data-ar="الإجابة الكاملة">Complete Answer</div>
+            <div class="ans-text" data-en="CAT6 maximum is <strong>100 meters</strong> for Ethernet and PoE combined. Solutions beyond 100m: (1) <strong>Single-mode fiber + SFP</strong> — 10km+, immune to interference — best choice. (2) <strong>PoE extenders</strong> — add another 100m. (3) <strong>Wireless bridges</strong> (Ubiquiti AirMAX) — for outdoor no-cable areas. (4) <strong>Media converters</strong> — cheap CAT6-to-fiber conversion." data-ar="الحد الأقصى لـ CAT6 هو <strong>100 متر</strong> لـ Ethernet وPoE معاً. الحلول لما يتجاوز 100 متر: (1) <strong>الألياف أحادية الوضع + SFP</strong> — أكثر من 10 كيلومتر، غير متأثر بالتداخل الكهرومغناطيسي — الخيار الأفضل. (2) <strong>موسعات PoE</strong> — تضيف 100 متراً إضافياً. (3) <strong>جسور لاسلكية</strong> (Ubiquiti AirMAX) — للمناطق الخارجية التي لا يمكن تمديد كابلات فيها. (4) <strong>محولات الوسائط</strong> — تحويل رخيص من CAT6 إلى ألياف ضوئية.">CAT6 max = <strong>100 meters</strong>. Beyond 100m: (1) Single-mode fiber + SFP (10km+, best). (2) PoE extenders (+100m). (3) Wireless bridges (Ubiquiti AirMAX). (4) Media converters.</div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Key Devices" data-ar="الأجهزة الرئيسية">Key Devices</div>
+            <div class="devices-grid">
+              <span class="device-pill" data-en="Single-mode fiber + SFP modules" data-ar="ألياف أحادية الوضع + وحدات SFP">Single-mode fiber + SFP modules</span>
+              <span class="device-pill" data-en="PoE extenders (TP-Link, Tenda)" data-ar="موسعات PoE (TP-Link, Tenda)">PoE extenders (TP-Link, Tenda)</span>
+              <span class="device-pill">Ubiquiti AirMAX bridges</span>
+              <span class="device-pill" data-en="Media converters" data-ar="محولات الوسائط">Media converters</span>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="q-card" data-section="net">
+        <div class="q-header" onclick="toggleCard(this)">
+          <span class="q-num">Q20</span>
+          <span class="q-text" data-en="How do you secure the network for a combined security system deployment?" data-ar="كيف تؤمّن الشبكة لمشروع يجمع أنظمة أمنية متعددة؟">How do you secure the network for a combined security system deployment?</span>
+          <span class="q-arrow">▶</span>
+        </div>
+        <div class="q-answer"><div class="answer-body">
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Complete Answer" data-ar="الإجابة الكاملة">Complete Answer</div>
+            <div class="ans-text" data-en="Security in depth: (1) VLAN segmentation per system. (2) <strong>Change ALL default passwords</strong> — biggest vulnerability, most breaches come from default credentials. (3) Disable unused switch ports + port security (MAC binding). (4) HTTPS and SSH only — disable HTTP/Telnet. (5) Keep firmware current on all devices. (6) Firewall ACLs — block external camera ports, VPN for remote admin only. (7) NTP sync on all devices for legal log admissibility. (8) Security audit before every handover." data-ar="الأمان المتعمق: (1) تقسيم VLAN لكل نظام. (2) <strong>تغيير جميع كلمات المرور الافتراضية</strong> — أكبر ثغرة، معظم الاختراقات تأتي من بيانات الاعتماد الافتراضية. (3) تعطيل منافذ المفتاح غير المستخدمة + أمان المنفذ (ربط MAC). (4) HTTPS وSSH فقط — تعطيل HTTP/Telnet. (5) الحفاظ على تحديث البرامج الثابتة لجميع الأجهزة. (6) قواعد ACL بجدار الحماية — حظر منافذ الكاميرا الخارجية، VPN فقط للإدارة عن بعد. (7) مزامنة NTP على جميع الأجهزة لقبول السجلات قانونياً. (8) تدقيق أمني قبل كل تسليم مشروع.">Security in depth: (1) VLAN per system. (2) Change ALL default passwords. (3) Disable unused ports + MAC binding. (4) HTTPS/SSH only. (5) Keep firmware updated. (6) Firewall ACLs + VPN for remote access. (7) NTP sync. (8) Security audit before every handover.</div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-heading" data-en="Problems & Solutions" data-ar="المشاكل والحلول">Problems & Solutions</div>
+            <div class="problem-item">
+              <div class="prob-label" data-en="⚠ Problem" data-ar="⚠ المشكلة">⚠ Problem</div>
+              <div class="prob-q" data-en="Client's cameras found exposed on the internet (Shodan)" data-ar="كاميرات العميل مكشوفة على الإنترنت (تظهر على Shodan)">Client's cameras found exposed on the internet (Shodan)</div>
+              <div class="sol-label" data-en="✓ Solution" data-ar="✓ الحل">✓ Solution</div>
+              <div class="sol-text" data-en="Immediately block camera ports at firewall (80, 8080, 554 RTSP). Change all credentials. Enable HTTPS only. Set up VPN for remote access. Audit all firmware." data-ar="حظر منافذ الكاميرا فوراً عند جدار الحماية (80، 8080، 554 RTSP). تغيير جميع بيانات الاعتماد. تفعيل HTTPS فقط. إعداد VPN للوصول عن بعد. مراجعة تحديثات البرامج الثابتة لجميع الأجهزة.">Immediately block camera ports at firewall (80, 8080, 554 RTSP). Change all credentials. Enable HTTPS only. Set up VPN for remote access. Audit all firmware.</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+    </div><!-- /qs-net -->
+  </div>
+
+</main>
+</div><!-- /layout -->
+
+<!-- ─── FLASHCARD OVERLAY ─── -->
+<div class="fc-overlay" id="fc-overlay">
+  <div class="fc-wrap">
+    <div class="fc-top">
+      <div class="fc-counter" id="fc-counter">Question 1 of 20</div>
+      <button class="fc-close" onclick="closeFlashcards()">✕</button>
+    </div>
+    <div class="fc-card" id="fc-card" onclick="revealAnswer()">
+      <div class="fc-domain-tag" id="fc-domain"></div>
+      <div class="fc-question" id="fc-question">Loading...</div>
+      <div class="fc-answer-reveal" id="fc-answer">
+        <div style="font-size:13px;color:rgba(232,234,240,0.75);line-height:1.7" id="fc-answer-text"></div>
+      </div>
+    </div>
+    <div class="fc-hint" id="fc-hint" data-en="Tap card to reveal answer" data-ar="اضغط على البطاقة لإظهار الإجابة">Tap card to reveal answer</div>
+    <div class="fc-controls">
+      <button class="fc-btn unsure" id="btn-unsure" onclick="rateCard('unsure')" disabled data-en="Need to review" data-ar="أحتاج مراجعة">Need to review</button>
+      <button class="fc-btn knew" id="btn-knew" onclick="rateCard('knew')" disabled data-en="Knew it!" data-ar="عرفتها!">Knew it!</button>
+    </div>
+    <div class="fc-score" id="fc-score">Score: 0 knew / 0 total</div>
+    <div class="score-track" style="max-width:300px;margin:8px auto 0">
+      <div class="score-fill" id="fc-score-bar" style="width:0%"></div>
+    </div>
+  </div>
+</div>
+
+<button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+
+<script>
+let currentLang = 'en';
+
+const fcData = {
+  en: [
+    { domain: "Access Control", color: "#22d3ee", q: "Walk me through the main components of an access control system. What devices are involved?", a: "Controllers (HID VertX, ZKTeco), Readers (card/RFID/biometric), Credentials (125kHz or MIFARE 13.56MHz), Electric locks (mag-locks, electric strikes), Door sensors (magnetic contacts), Exit buttons (REX), Management software. Each plays a distinct role in granting/denying access and logging events." },
+    { domain: "Access Control", color: "#22d3ee", q: "What is the difference between Wiegand and OSDP? Which would you recommend?", a: "Wiegand: legacy, unencrypted, one-way — vulnerable to replay attacks. OSDP: modern, AES-128 encrypted, bidirectional via RS-485 — tamper detection + reader health monitoring. Always recommend OSDP for new installations. Use converters to upgrade existing Wiegand infrastructure." },
+    { domain: "Access Control", color: "#22d3ee", q: "A client has 50 doors across 3 floors. How would you design the cabling architecture?", a: "Star topology from central IDF per floor. Each door gets its own homerun cable. CAT6 for IP controllers, 22/4 shielded for readers, 18/2 shielded for lock power. Floor IDFs connect to MDF via fiber. Label all cables and leave 10% spare capacity." },
+    { domain: "Access Control", color: "#22d3ee", q: "What is anti-passback and when would you enable it?", a: "Prevents a credential from being used twice in the same direction without the opposite action. Hard APB = denies access. Soft APB = logs violation. Enable for server rooms, cash vaults, data centers, parking garages. Requires both entry and exit readers." },
+    { domain: "Access Control", color: "#22d3ee", q: "What happens to access control doors during a fire alarm?", a: "All mag-locks on egress paths must fail-safe — releasing when power is cut. Connect fire alarm relay to mag-lock power supply. When alarm triggers, power cuts, all exit doors release. Never use fail-secure on fire egress doors. Follow NFPA 101 and Saudi Civil Defense." },
+    { domain: "CCTV Systems", color: "#f59e0b", q: "Compare analog CCTV (AHD/TVI/CVI) vs IP cameras. When would you use each?", a: "Analog HD uses coax cable, up to 8MP, lower cost, no analytics. IP uses CAT6/PoE, up to 4K, AI analytics, two-way audio, scalable. Use analog HD to upgrade existing coax cheaply. Use IP for all new installations needing smart features." },
+    { domain: "CCTV Systems", color: "#f59e0b", q: "How do you calculate storage requirements for a CCTV project?", a: "Bitrate × Cameras × Hours × Days ÷ 8 × 3600 = bytes. Example: 20 cams × 4Mbps × 24h × 30d ≈ 25.9TB. Add 20% overhead. H.265 saves ~50% storage vs H.264. Motion recording cuts real-world usage 40–60%. Use RAID on NVR for redundancy." },
+    { domain: "CCTV Systems", color: "#f59e0b", q: "What factors affect camera placement and lens selection?", a: "FOV: 2.8mm wide for corridors, varifocal 2.8–12mm, 25mm+ for LPR. Lighting: IR range match, WDR for backlit entrances. Height: 2.5–3m for face capture (above 4m loses detail). IK10 vandal resistance. IP66/67 for outdoor." },
+    { domain: "CCTV Systems", color: "#f59e0b", q: "What is ONVIF and why is it important in CCTV installations?", a: "Open standard allowing cameras and NVRs from different brands to interoperate. Profile S = streaming+PTZ. Profile G = edge storage. Profile T = H.265+HTTPS. Verify version compatibility. Use direct RTSP URL when ONVIF auto-discovery fails." },
+    { domain: "CCTV Systems", color: "#f59e0b", q: "A parking lot camera is completely black at night. How do you troubleshoot?", a: "1: Check IR LEDs with smartphone camera. 2: Verify ICR filter switches to B&W night mode. 3: Check IR range coverage (20–30m typical). 4: Add external IR illuminators. 5: For ColorVu, verify 0.001 lux minimum or add white light supplement." },
+    { domain: "Attendance & Fingerprint", color: "#a78bfa", q: "What types of biometric readers exist and what are their use-case differences?", a: "Fingerprint: FAR 0.001%, fails wet/dirty. Face: contactless, struggles with masks/poor light. Iris: highest accuracy, government/airports. Palm vein: hygienic, hospitals. Recommend fingerprint for offices, face recognition for high-traffic factories." },
+    { domain: "Attendance & Fingerprint", color: "#a78bfa", q: "How do you integrate a fingerprint attendance system with HR/payroll software?", a: "3 methods: Push SDK (real-time), Pull via DB (periodic), CSV export/import (manual). Key fields: Employee ID, Timestamp, Device ID, Verification type, In/Out direction. Sync Employee IDs consistently. Pilot with 10 staff before full rollout." },
+    { domain: "Attendance & Fingerprint", color: "#a78bfa", q: "What are the legal considerations for biometric data storage in Saudi Arabia (PDPL)?", a: "Saudi PDPL (2023) classifies biometric as sensitive. Requirements: explicit consent, store within Saudi Arabia, purpose limitation, templates only (not raw images), delete when employment ends, encrypt at rest and in transit." },
+    { domain: "Attendance & Fingerprint", color: "#a78bfa", q: "500 employees all start at 7am — causing a terminal queue. How do you solve it?", a: "1: Multiple terminals (1 per 100–150 staff). 2: Switch to face recognition (20–30/min vs 10–15 fingerprint). 3: Stagger shifts by 10-min intervals. 4: Add turnstiles for orderly flow. Best: ZKTeco SpeedFace face recognition terminals." },
+    { domain: "Attendance & Fingerprint", color: "#a78bfa", q: "Explain 1:1 verification vs 1:N identification in biometric systems.", a: "1:1: Card/PIN + biometric — compares to ONE template, fast, accurate. Best for fingerprint. 1:N: Biometric only — searches entire database, slower as it grows. Use 1:1 for fingerprint at scale, reserve 1:N for AI face terminals (20,000+ faces)." },
+    { domain: "Networking", color: "#34d399", q: "Installing CCTV across 6 floors — how do you design the network topology?", a: "3-tier: Access (PoE switches/floor), Distribution (fiber 1/10Gbps uplinks), Core (NVR server). Bandwidth: 20 cams × 4Mbps = 80Mbps/floor; 1Gbps fiber gives 12x headroom. Dedicated VLAN for cameras. Enable QoS for video priority." },
+    { domain: "Networking", color: "#34d399", q: "What is PoE vs PoE+? How do you calculate PoE budget?", a: "PoE 802.3af: 15.4W/port. PoE+ 802.3at: 30W/port. PoE++ 802.3bt: 60–90W. Budget: total device wattage × 1.2 = minimum switch PoE budget. Example: 16 cams × 12W × 1.2 = 230W minimum switch." },
+    { domain: "Networking", color: "#34d399", q: "Access control is on same network as office computers — causing issues. Recommendation?", a: "VLAN segmentation: VLAN 10 corporate, VLAN 20 CCTV, VLAN 30 access control, VLAN 40 VoIP. Inter-VLAN routing via Layer 3 switch/firewall with ACLs. Corporate users can't reach cameras. Admin can reach controllers via permitted routes." },
+    { domain: "Networking", color: "#34d399", q: "What is the max CAT6 cable run and what do you do beyond that?", a: "100 meters for Ethernet + PoE. Beyond: (1) Single-mode fiber + SFP (10km+, best). (2) PoE extenders (+100m). (3) Wireless bridges (Ubiquiti AirMAX) for outdoor. (4) Media converters for CAT6-to-fiber." },
+    { domain: "Networking", color: "#34d399", q: "How do you secure the network for a combined security system deployment?", a: "Security in depth: (1) VLANs. (2) Change ALL default passwords. (3) Disable unused ports + MAC binding. (4) HTTPS/SSH only. (5) Update all firmware. (6) Firewall ACLs + VPN for remote access only. (7) NTP sync. (8) Security audit before handover." }
+  ],
+  ar: [
+    { domain: "التحكم بالدخول", color: "#22d3ee", q: "حدثني عن المكونات الرئيسية لنظام التحكم بالدخول. ما هي الأجهزة المستخدمة؟", a: "وحدات التحكم (HID VertX، ZKTeco)، القارئات (بطاقة/RFID/بيومتريك)، بيانات الاعتماد (بطاقات 125kHz أو MIFARE 13.56MHz)، الأقفال الكهربائية (مغناطيسية وكهربائية)، حساسات الأبواب، أزرار الخروج (REX)، برنامج الإدارة." },
+    { domain: "التحكم بالدخول", color: "#22d3ee", q: "ما الفرق بين بروتوكول Wiegand وبروتوكول OSDP؟ أيهما تفضل؟", a: "Wiegand: قديم، غير مشفر، أحادي الاتجاه — عرضة لهجمات إعادة التشغيل. OSDP: حديث، مشفر AES-128، ثنائي الاتجاه عبر RS-485 — مع كشف التلاعب. يُوصى بـ OSDP دائماً للتركيبات الجديدة." },
+    { domain: "التحكم بالدخول", color: "#22d3ee", q: "لدى العميل 50 باباً على 3 طوابق. كيف تصمم بنية الكابلات؟", a: "طبولوجيا نجمة من IDF مركزي لكل طابق. كابل مستقل لكل باب. CAT6 لوحدات التحكم، 22/4 مدرع للقارئات، 18/2 مدرع لطاقة الأقفال. ربط IDFs بـ MDF عبر ألياف ضوئية." },
+    { domain: "التحكم بالدخول", color: "#22d3ee", q: "ما هو الـ Anti-Passback ومتى تقوم بتفعيله؟", a: "يمنع استخدام بيانات الاعتماد مرتين في نفس الاتجاه. Hard APB يرفض الدخول. Soft APB يسجل المخالفة. فعّله في غرف السيرفرات وخزائن النقد ومراكز البيانات ومواقف السيارات. يتطلب قارئي دخول وخروج." },
+    { domain: "التحكم بالدخول", color: "#22d3ee", q: "ماذا يحدث لأبواب التحكم بالدخول عند تشغيل إنذار الحريق؟", a: "جميع أقفال مسارات الإخلاء يجب أن تكون Fail-Safe — تنفتح عند انقطاع الكهرباء. وصّل تتابع لوحة الحريق بمزود طاقة الأقفال. لا تستخدم أقفال Fail-Secure على أبواب الإخلاء أبداً. اتبع NFPA 101 والدفاع المدني السعودي." },
+    { domain: "كاميرات المراقبة", color: "#f59e0b", q: "قارن بين الكاميرات التناظرية (AHD/TVI/CVI) وكاميرات IP. متى تستخدم كل نوع؟", a: "التناظرية: كابل محوري، حتى 8MP، تكلفة أقل، بدون تحليل ذكي. IP: CAT6/PoE، حتى 4K، ذكاء اصطناعي، صوت ثنائي الاتجاه. استخدم التناظرية لترقية البنية الحالية. استخدم IP لجميع التركيبات الجديدة." },
+    { domain: "كاميرات المراقبة", color: "#f59e0b", q: "كيف تحسب متطلبات التخزين لمشروع كاميرات مراقبة؟", a: "المعادلة: معدل البت × الكاميرات × الساعات × الأيام ÷ 8 × 3600. مثال: 20 كاميرا × 4Mbps × 24h × 30 يوم ≈ 25.9TB. أضف 20% احتياطي. H.265 يوفر ~50% تخزين. استخدم RAID على NVR." },
+    { domain: "كاميرات المراقبة", color: "#f59e0b", q: "ما العوامل التي تؤثر على تحديد موقع الكاميرا واختيار العدسة؟", a: "مجال الرؤية: 2.8mm للممرات، 2.8–12mm متغير، 25mm+ للوحات الترخيص. الإضاءة: نطاق IR وWDR. الارتفاع: 2.5–3م لالتقاط الوجوه. IK10 لمقاومة التخريب. IP66/67 للخارج." },
+    { domain: "كاميرات المراقبة", color: "#f59e0b", q: "ما هو ONVIF ولماذا هو مهم في تركيبات كاميرات المراقبة؟", a: "معيار مفتوح يسمح لأجهزة من ماركات مختلفة بالتشغيل البيني. Profile S = بث + PTZ. Profile G = تخزين طرفي. Profile T = H.265 + HTTPS. تحقق من توافق الإصدار. استخدم RTSP URL مباشرةً عند فشل الاكتشاف التلقائي." },
+    { domain: "كاميرات المراقبة", color: "#f59e0b", q: "كاميرا موقف السيارات سوداء كاملاً ليلاً. كيف تعالج المشكلة؟", a: "1: تحقق من LED الأشعة تحت الحمراء بكاميرا الهاتف. 2: تحقق من تبديل ICR للوضع الليلي. 3: تحقق من نطاق IR (20–30م عادةً). 4: أضف إضاءة IR خارجية. 5: لكاميرات اللون الكامل، تحقق من الحد الأدنى للإضاءة (0.001 lux)." },
+    { domain: "الحضور والبصمة", color: "#a78bfa", q: "ما أنواع القارئات البيومترية وما الفرق في دقتها وحالات استخدامها؟", a: "البصمة: FAR 0.001%، تفشل مع المبللة/المتسخة. الوجه: لا تماس، يعاني مع الكمامات. قزحية العين: أعلى دقة، مكلفة. أوردة الكف: صحية، للمستشفيات. أوصي بالبصمة للمكاتب والوجه للمصانع ذات الحجم الكبير." },
+    { domain: "الحضور والبصمة", color: "#a78bfa", q: "كيف تدمج نظام حضور البصمة مع برامج الموارد البشرية والرواتب؟", a: "3 طرق: Push SDK (فوري)، سحب من قاعدة البيانات (دوري)، تصدير/استيراد CSV (يدوي). الحقول الأساسية: رقم الموظف، الطابع الزمني، معرف الجهاز، نوع التحقق، الاتجاه. زامن أرقام الموظفين واختبر مع 10 موظفين أولاً." },
+    { domain: "الحضور والبصمة", color: "#a78bfa", q: "ما الاعتبارات القانونية لتخزين البيانات البيومترية في السعودية (PDPL)؟", a: "نظام PDPL السعودي (2023) يصنّفها كبيانات حساسة. المتطلبات: موافقة صريحة، تخزين داخل المملكة، تحديد الغرض، قوالب فقط وليس صور، حذف عند انتهاء الخدمة، تشفير في السكون وأثناء النقل." },
+    { domain: "الحضور والبصمة", color: "#a78bfa", q: "مصنع 500 موظف يبدأون الساعة 7 صباحاً — طابور طويل. كيف تحله؟", a: "1: أجهزة متعددة (جهاز لكل 100-150 موظف). 2: الانتقال للوجه (20-30/دقيقة مقابل 10-15 للبصمة). 3: توزيع أوقات الدوام بفارق 10 دقائق. 4: بوابات دوّارة. الأفضل: ZKTeco SpeedFace." },
+    { domain: "الحضور والبصمة", color: "#a78bfa", q: "اشرح الفرق بين التحقق 1:1 والتعرف 1:N في الأنظمة البيومترية.", a: "1:1: بطاقة/PIN + بيومتريك — مقارنة مع قالب واحد فقط، سريع، دقيق. 1:N: بيومتريك فقط — يبحث في قاعدة البيانات كاملة، يبطأ مع النمو. استخدم 1:1 للبصمة على نطاق واسع، احتفظ بـ 1:N لأجهزة الوجه الذكية." },
+    { domain: "الشبكات", color: "#34d399", q: "تركب كاميرات على 6 طوابق. كيف تصمم طبولوجيا الشبكة لضمان البث الموثوق؟", a: "ثلاثي الطبقات: طبقة الوصول (مفاتيح PoE لكل طابق)، التوزيع (ألياف 1/10Gbps)، الأساسية (سيرفر NVR). 20 كاميرا × 4Mbps = 80Mbps/طابق. VLAN منفصل للكاميرات + QoS للفيديو." },
+    { domain: "الشبكات", color: "#34d399", q: "ما هو PoE وPoE+؟ وكيف تحسب ميزانية PoE لمشروع؟", a: "PoE 802.3af: 15.4W/منفذ. PoE+ 802.3at: 30W/منفذ. PoE++ 802.3bt: 60-90W. الميزانية: إجمالي الاستهلاك × 1.2 = الحد الأدنى للمفتاح. مثال: 16 كاميرا × 12W × 1.2 = 230W." },
+    { domain: "الشبكات", color: "#34d399", q: "نظام التحكم بالدخول على نفس شبكة الكمبيوترات المكتبية — ماذا توصي؟", a: "تقسيم VLAN: VLAN 10 للشركة، VLAN 20 للكاميرات، VLAN 30 للتحكم بالدخول، VLAN 40 لـ VoIP. التوجيه بين VLANs عبر ACL — فقط حركة المرور المسموح بها. الموظفون لا يصلون الكاميرات، المسؤول يصل وحدات التحكم." },
+    { domain: "الشبكات", color: "#34d399", q: "ما الحد الأقصى لمسافة CAT6 وماذا تفعل إذا احتجت لمسافة أبعد؟", a: "100 متر كحد أقصى. الحلول: ألياف أحادية الوضع + SFP (أكثر من 10كم، الأفضل)، موسعات PoE (+100م)، جسور لاسلكية (Ubiquiti AirMAX)، محولات الوسائط." },
+    { domain: "الشبكات", color: "#34d399", q: "كيف تؤمّن الشبكة لمشروع يجمع أنظمة أمنية متعددة؟", a: "أمان متعمق: (1) VLAN لكل نظام. (2) تغيير جميع كلمات المرور الافتراضية. (3) تعطيل المنافذ غير المستخدمة + ربط MAC. (4) HTTPS/SSH فقط. (5) تحديث البرامج الثابتة. (6) ACL + VPN للوصول عن بعد. (7) مزامنة NTP. (8) تدقيق أمني قبل التسليم." }
+  ]
+};
+
+function toggleLang() {
+  currentLang = currentLang === 'en' ? 'ar' : 'en';
+  const html = document.documentElement;
+  html.lang = currentLang;
+  html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+  // Update label
+  document.getElementById('lang-label').textContent = currentLang === 'en' ? 'العربية' : 'English';
+
+  // Update all data-en / data-ar elements
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const val = el.getAttribute('data-' + currentLang);
+    if (!val) return;
+    if (el.tagName === 'INPUT') {
+      el.placeholder = el.getAttribute('data-' + currentLang + '-placeholder') || val;
+    } else {
+      el.innerHTML = val;
+    }
+  });
+
+  // Update search placeholder
+  const si = document.getElementById('search-input');
+  si.placeholder = currentLang === 'ar' ? 'ابحث في الأسئلة...' : 'Search questions...';
+
+  // Update flashcard hint and buttons
+  document.getElementById('fc-hint').textContent = currentLang === 'ar' ? 'اضغط على البطاقة لإظهار الإجابة' : 'Tap card to reveal answer';
+  document.getElementById('btn-knew').textContent = currentLang === 'ar' ? 'عرفتها!' : 'Knew it!';
+  document.getElementById('btn-unsure').textContent = currentLang === 'ar' ? 'أحتاج مراجعة' : 'Need to review';
+
+  // Re-render flashcard in new language
+  renderFC();
+}
+
+// ── CARD TOGGLE ──
+let openedCount = 0;
+const seenCards = new Set();
+
+function toggleCard(header) {
+  const card = header.parentElement;
+  if (!card.classList.contains('open') && !seenCards.has(card)) {
+    seenCards.add(card);
+    openedCount++;
+    document.getElementById('stat-opened').textContent = openedCount;
+    document.getElementById('prog-fill').style.width = Math.round(openedCount / 20 * 100) + '%';
+    document.getElementById('prog-text').textContent = openedCount + ' / 20';
+  }
+  card.classList.toggle('open');
+}
+
+function expandSection(sec) { document.querySelectorAll('[data-section="' + sec + '"]').forEach(c => c.classList.add('open')); }
+function collapseSection(sec) { document.querySelectorAll('[data-section="' + sec + '"]').forEach(c => c.classList.remove('open')); }
+function expandAll() { document.querySelectorAll('.q-card').forEach(c => c.classList.add('open')); }
+function collapseAll() { document.querySelectorAll('.q-card').forEach(c => c.classList.remove('open')); }
+function filterQuestions(val) {
+  const v = val.toLowerCase();
+  document.querySelectorAll('.q-card').forEach(card => {
+    card.style.display = card.textContent.toLowerCase().includes(v) ? '' : 'none';
+  });
+}
+
+// ── FLASHCARDS ──
+let fcIndex = 0, fcKnew = 0, fcUnsure = 0;
+
+function openFlashcards() {
+  fcIndex = 0;
+  document.getElementById('fc-overlay').classList.add('active');
+  renderFC();
+}
+
+function closeFlashcards() { document.getElementById('fc-overlay').classList.remove('active'); }
+
+function renderFC() {
+  const data = fcData[currentLang];
+  if (!data || fcIndex >= data.length) return;
+  const q = data[fcIndex];
+  document.getElementById('fc-domain').textContent = q.domain;
+  document.getElementById('fc-domain').style.color = q.color;
+  document.getElementById('fc-card').style.setProperty('--fc-color', q.color);
+  document.getElementById('fc-question').textContent = q.q;
+  document.getElementById('fc-answer-text').textContent = q.a;
+  const total = fcKnew + fcUnsure;
+  document.getElementById('fc-counter').textContent = currentLang === 'ar'
+    ? 'سؤال ' + (fcIndex + 1) + ' من ' + data.length
+    : 'Question ' + (fcIndex + 1) + ' of ' + data.length;
+  document.getElementById('fc-hint').textContent = currentLang === 'ar' ? 'اضغط على البطاقة لإظهار الإجابة' : 'Tap card to reveal answer';
+  document.getElementById('fc-card').classList.remove('revealed');
+  document.getElementById('btn-knew').disabled = true;
+  document.getElementById('btn-unsure').disabled = true;
+  const pct = total > 0 ? Math.round(fcKnew / total * 100) : 0;
+  document.getElementById('fc-score').textContent = currentLang === 'ar'
+    ? 'النتيجة: ' + fcKnew + ' عرفتها / ' + total + ' إجمالي (' + pct + '%)'
+    : 'Score: ' + fcKnew + ' knew / ' + total + ' total (' + pct + '%)';
+  document.getElementById('fc-score-bar').style.width = pct + '%';
+}
+
+function revealAnswer() {
+  const card = document.getElementById('fc-card');
+  if (!card.classList.contains('revealed')) {
+    card.classList.add('revealed');
+    document.getElementById('fc-hint').textContent = currentLang === 'ar' ? 'هل كنت تعرفها؟' : 'Did you know it?';
+    document.getElementById('btn-knew').disabled = false;
+    document.getElementById('btn-unsure').disabled = false;
+  }
+}
+
+function rateCard(rating) {
+  if (rating === 'knew') fcKnew++;
+  else fcUnsure++;
+  document.getElementById('fc-stat-knew').textContent = fcKnew;
+  document.getElementById('fc-stat-unsure').textContent = fcUnsure;
+  fcIndex++;
+  const data = fcData[currentLang];
+  if (fcIndex >= data.length) {
+    const total = fcKnew + fcUnsure;
+    const pct = Math.round(fcKnew / total * 100);
+    document.getElementById('fc-question').textContent = currentLang === 'ar'
+      ? '🎉 أكملت جميع الأسئلة! نتيجتك: ' + fcKnew + '/' + total + ' (' + pct + '%)'
+      : '🎉 You completed all questions! Score: ' + fcKnew + '/' + total + ' (' + pct + '%)';
+    document.getElementById('fc-domain').textContent = currentLang === 'ar' ? 'اكتملت الجلسة' : 'Session Complete';
+    document.getElementById('fc-hint').textContent = pct >= 80
+      ? (currentLang === 'ar' ? 'ممتاز! أنت جاهز.' : 'Excellent! You\'re ready.')
+      : (currentLang === 'ar' ? 'استمر في المراجعة.' : 'Keep reviewing the ones you missed.');
+    document.getElementById('btn-knew').disabled = true;
+    document.getElementById('btn-unsure').disabled = true;
+    document.getElementById('fc-score-bar').style.width = pct + '%';
+    return;
+  }
+  renderFC();
+}
+
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+
+window.addEventListener('scroll', () => {
+  const sections = ['access-control', 'cctv', 'attendance', 'networking'];
+  const links = document.querySelectorAll('.nav-domain');
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 120) current = id;
+  });
+  links.forEach(l => {
+    l.classList.remove('active');
+    if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+  });
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeFlashcards();
+  const overlay = document.getElementById('fc-overlay');
+  if (!overlay.classList.contains('active')) return;
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); revealAnswer(); }
+  if (e.key === 'ArrowRight') { if (!document.getElementById('btn-knew').disabled) rateCard('knew'); }
+  if (e.key === 'ArrowLeft') { if (!document.getElementById('btn-unsure').disabled) rateCard('unsure'); }
+});
+</script>
+</body>
+</html>
